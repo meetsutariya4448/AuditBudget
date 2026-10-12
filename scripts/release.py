@@ -1,7 +1,7 @@
 """A10 release: final tests, privacy/public-asset audit of tracked files, compute summary; `--archive` builds dist/.
 
 Usage: python scripts/release.py            # tests + audit + compute evidence (commit afterwards)
-       python scripts/release.py --archive  # dist/AuditBudget_v1.0.zip from the committed HEAD + dist/SHA256SUMS.txt
+       python scripts/release.py --archive  # dist/AuditBudget_v1.0.1.zip from the committed HEAD + dist/SHA256SUMS.txt
 """
 from __future__ import annotations
 
@@ -73,11 +73,11 @@ def main() -> int:
         head = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
         dist = ROOT / "dist"
         dist.mkdir(exist_ok=True)
-        z = dist / "AuditBudget_v1.0.zip"
-        subprocess.run(["git", "archive", "--format=zip", f"--prefix=AuditBudget_v1.0/", "-o", str(z), "HEAD"], cwd=ROOT, check=True)
+        z = dist / "AuditBudget_v1.0.1.zip"
+        subprocess.run(["git", "archive", "--format=zip", f"--prefix=AuditBudget_v1.0.1/", "-o", str(z), "HEAD"], cwd=ROOT, check=True)
         digest = hashlib.sha256(z.read_bytes()).hexdigest()
         (dist / "SHA256SUMS.txt").write_text(f"{digest}  {z.name}\n")
-        (dist / "RELEASE_NOTE.txt").write_text(f"AuditBudget v1.0 local release archive built from commit {head} with git archive (tracked files only).\n"
+        (dist / "RELEASE_NOTE.txt").write_text(f"AuditBudget v1.0.1 local release archive built from commit {head} with git archive (tracked files only).\n"
                                                "Not published. Raw data, row-level references, fitted models and predictions are excluded; reacquire with scripts/acquire.py.\n")
         print(z.name, f"{z.stat().st_size / 1e6:.2f} MB", digest, "commit", head)
         return 0

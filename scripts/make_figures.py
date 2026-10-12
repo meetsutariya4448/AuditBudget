@@ -20,7 +20,7 @@ BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
 INK, INK2, GRID, SURF, MUTED = "#1d1d1b", "#55544f", "#e4e3df", "#fcfcfb", "#8a8984"
 plt.rcParams.update({"figure.facecolor": SURF, "axes.facecolor": SURF, "axes.edgecolor": GRID, "axes.grid": True, "grid.color": GRID,
                      "axes.spines.top": False, "axes.spines.right": False, "font.size": 9.5, "axes.titlesize": 10.5, "axes.titleweight": "bold",
-                     "axes.titlelocation": "left", "legend.frameon": False, "axes.axisbelow": True, "svg.fonttype": "none",
+                     "axes.titlelocation": "left", "legend.frameon": False, "axes.axisbelow": True, "svg.fonttype": "path",
                      "font.family": "DejaVu Sans", "svg.hashsalt": "auditbudget"})
 BUDGETS = [16, 32, 64, 128, 256]
 METHOD_STYLE = {"human_only": ("Human-only (λ=0)", ORANGE, "s", "-"), "fixed_shrinkage": ("Prediction-assisted, fixed λ", BLUE, "o", "-"),

@@ -1,8 +1,8 @@
 {
- "run_utc": "2026-10-12T20:24:39+00:00",
- "git_head_before_commit": "6d86b928fb1b3acec44bc330c5482ceebf782a7a",
+ "run_utc": "2026-10-12T20:34:34+00:00",
+ "git_head_before_commit": "044bf33f8e0f2cc4a57291ce9873ea4392878bab",
  "command": "pytest -o addopts= -q",
- "summary": "95 passed in 3.60s",
+ "summary": "95 passed in 3.44s",
  "returncode": 0,
  "test_functions_per_file": {
   "test_data.py": 8,
