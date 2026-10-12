@@ -30,7 +30,7 @@ def main() -> int:
         "dry_run": all(read_json(EVIDENCE / "dry_run_replay.json")["checks"].values()),
         "A6_decision": "PASS (secondary challenger)" if (CONFIGS / "challenger_method.json").exists() else "SKIP",
     }
-    tests = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=ROOT, capture_output=True, text=True)
+    tests = subprocess.run([sys.executable, "-m", "pytest", "-o", "addopts=", "-q", "-p", "no:cacheprovider"], cwd=ROOT, capture_output=True, text=True)
     last = tests.stdout.strip().splitlines()[-1] if tests.stdout.strip() else ""
     gates["tests"] = {"returncode": tests.returncode, "summary": last}
     if tests.returncode != 0 or gates["A1"] != "PASS" or gates["A2"] != "PASS" or gates["A5_formula_checks"] != "PASS" or not gates["dry_run"]:

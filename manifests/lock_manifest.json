@@ -1,0 +1,246 @@
+{
+  "lock_id": "AuditBudget-lock-v1",
+  "created_utc": "2026-10-12T19:35:36+00:00",
+  "parent_commit": "77ae59955fc599fd0212992ee5a0649725d2cc47",
+  "protocol_id": "AuditBudget-protocol-v1",
+  "upstream_gates": {
+    "A1": "PASS",
+    "A2": "PASS",
+    "A5_formula_checks": "PASS",
+    "dry_run": true,
+    "A6_decision": "PASS (secondary challenger)",
+    "tests": {
+      "returncode": 0,
+      "summary": "90 passed in 2.90s"
+    }
+  },
+  "frozen_choices": {
+    "selected_config": "M07_logB_C1",
+    "base_fingerprint": "097dfbaee8db3be145983685dccb080b2e0f8fbd0e4cfe7a0d32ea221be6c333",
+    "primary_calibration": {
+      "method": "sigmoid",
+      "a_slope": 0.9649462931425394,
+      "b_intercept": 0.04100894963997254,
+      "constant_fallback": false,
+      "n": 2262,
+      "n_pos": 1016
+    },
+    "lambda_global": 1.0,
+    "lambda_pair": 1.0,
+    "sensitivity_lambdas": {
+      "raw_global": 1.0,
+      "raw_pair": 1.0,
+      "isotonic_global": 1.0,
+      "isotonic_pair": 1.0,
+      "ablation_global": 1.0,
+      "ablation_pair": 0.75
+    },
+    "constant_score_c": 0.4468692637160922,
+    "pair": {
+      "A": "gpt-4-0613",
+      "B": "llama-2-7b-chat",
+      "direction": "A minus B"
+    },
+    "challenger": {
+      "lambda_global": 1.0,
+      "lambda_pair": 0.5,
+      "calibration": {
+        "method": "sigmoid",
+        "a_slope": 0.8441420628746927,
+        "b_intercept": 0.6766146071109163,
+        "constant_fallback": false,
+        "n": 2262,
+        "n_pos": 1016
+      },
+      "status": "secondary challenger; cannot replace the primary"
+    },
+    "designs": {
+      "SRS": "simple random sample of n distinct test sources without replacement; inclusion probability n/N",
+      "STRAT": "independent SRS within tasks (N_h=150) with proportional largest-remainder allocation, alphabetical tie order Data2txt/QA/Summary",
+      "allocations": {
+        "16": [
+          6,
+          5,
+          5
+        ],
+        "32": [
+          11,
+          11,
+          10
+        ],
+        "64": [
+          22,
+          21,
+          21
+        ],
+        "128": [
+          43,
+          43,
+          42
+        ],
+        "256": [
+          86,
+          85,
+          85
+        ],
+        "450": [
+          150,
+          150,
+          150
+        ]
+      },
+      "budgets_groups": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "census": 450,
+      "labels_revealed_per_group": 6
+    },
+    "replay": {
+      "repetitions": 2000,
+      "rng": "numpy PCG64 seeded by SeedSequence(entropy=20261012, spawn_key=(design_code, budget, repetition)); design codes SRS=1, STRAT=2",
+      "master_seed": 20261012,
+      "pairing": "within a repetition every estimator, target and sensitivity uses the same sampled source IDs",
+      "sample_id_hashing": "SHA-256 over ordered sampled source indices per repetition, aggregated per design/budget",
+      "census_runs": 1,
+      "access_boundary": "estimators receive only RevealedSample objects created by the review gateway for exactly the sampled IDs plus fixed full-population predictions; evaluator alone owns full reference labels"
+    },
+    "intervals": {
+      "primary": "approximate nominal 95%: estimate +/- t_{df, 0.975} sqrt(V_hat); SRS df=n-1; stratified df=Satterthwaite (sum v_h)^2 / sum(v_h^2/(n_h-1)) omitting zero-variance and census components",
+      "domain": {
+        "global": [
+          0,
+          1
+        ],
+        "pair": [
+          -1,
+          1
+        ]
+      },
+      "domain_rule": "record raw endpoints and the intersection with the domain; empty intersection flagged empty_domain_interval with domain width 0; point estimates never clipped",
+      "census": "n=N returns exact mean, zero design variance and point interval; run once (R=1)",
+      "zero_sample_variance": "noncensus s^2=0 keeps degenerate interval and sets flag zero_sample_variance",
+      "conservative_diagnostic": "Serfling bounded-residual interval for SRS global and pair targets: radius (b-a) sqrt((1-(n-1)/N) log(2/alpha) / (2n)), alpha=0.05; a=-lambda,b=1 (global), a=-(1+lambda), b=1+lambda (pair); radius 0 at census; secondary diagnostic only"
+    },
+    "primary_comparisons": {
+      "design": "SRS",
+      "budgets": [
+        64,
+        128
+      ],
+      "contrast": "d_r = e_human,r^2 - e_shrinkage,r^2; positive mean favours assistance",
+      "interval": "two-sided 97.5% Monte Carlo t interval: mean(d) +/- t_{R-1, 0.9875} sd(d)/sqrt(R) (Bonferroni over the two comparisons)",
+      "distinct_from": "nominal 95% review-sampling intervals"
+    },
+    "claim_rules": {
+      "coverage_adequacy": "empirical coverage >= 0.93 AND Wilson 95% lower bound >= 0.93 for the fixed-shrinkage SRS interval at that budget (human-only coverage always reported alongside)",
+      "undercoverage_evidence": "if Wilson upper bound < 0.95 explicitly report evidence of undercoverage",
+      "precision_improvement_claim": "only if the 97.5% comparison lower bound > 0 AND the coverage adequacy rule passes at that budget AND no leakage/arithmetic failure; lambda_global=0 means identical estimators and no claim",
+      "practical_target": "RMSE <= 0.03 AND coverage adequacy rule; report first passing budget on the evaluated grid per method/design; no interpolation",
+      "census": "arithmetic endpoint only, not an efficiency or coverage result",
+      "prohibited": [
+        "actual annotation savings",
+        "new human judgments",
+        "universal factuality",
+        "current-model superiority",
+        "production impact"
+      ]
+    },
+    "sensitivities": {
+      "mandatory": [
+        "constant score F=c (fit-set overall prior) with lambda=1",
+        "inverted score 1-F with lambda=1",
+        "non-implicit labels with fixed scores",
+        "task-stratified versus SRS",
+        "small-budget flags",
+        "paired covariance decomposition",
+        "synthetic invalid estimators (response-iid variance; convenience top-risk sample)"
+      ],
+      "polished": [
+        "good-only weighted target",
+        "generator-ID ablation of selected family",
+        "raw versus sigmoid and support-gated isotonic calibration",
+        "duplicate-policy sensitivity",
+        "development task-shift residual diagnostic",
+        "conservative Serfling interval"
+      ],
+      "multiplicity": "all sensitivities secondary/exploratory; only the two primary comparisons form the 97.5% family"
+    },
+    "report_skeleton": "reports/report_skeleton.md"
+  },
+  "artifacts": {
+    "configs/challenger_method.json": "9479be490ae3c7a5ed34300efa70ef5e849a40e5b64a2fc5c67137aafcfc107b",
+    "configs/feature_contract.json": "67cedce990be09246d973472797df8149092a6bbd9b80dd9d394a968841b0d68",
+    "configs/model_grid.json": "0a80372be50ea8d23b0c66a935310eea8c2451d9f485c4f450196560baac4c33",
+    "configs/protocol.json": "15b4c1897820400a96163b3d88d10b56d6187f6e88e49a61643ebd04b7e0cb1f",
+    "configs/selected_method.json": "6906ee1484981dc72451595a0bc9492a38f2d82c404cbf04f8020a9ef4e437c3",
+    "docs/analysis_plan.md": "5d8205bd3fbd0e8451f3e764f5617ddb5bf9f650d94ed3df277405ba2508d4cb",
+    "manifests/challenger_manifest.json": "a8ff93fae32c8b9acaf691efe25b2ab52ee6f549524adf1565e1f447ce327a02",
+    "manifests/data_manifest.json": "a7b4783f823f2160b5706f4c5d23c67cffd498f9b8b142ba8e726091f491bad5",
+    "manifests/split_manifest.json": "8dead38ef8a994a4dd94c72181e4e78f44e381e2f7a93210ed962064ab8ed577",
+    "pyproject.toml": "fd7875bd0187d4fea4330809cf5437866ebf37e401632c8b7a7f2af5973e927a",
+    "reports/report_skeleton.md": "3ba33c70359a4d59da45a8ebbeb4adbb24a3cab0e5992f61250f0516c037c168",
+    "requirements/hhem.lock.txt": "df8f5ed82ac07a5242ebf9c3a6d7ced8d300fc723e6c8e8b4844eac256371bcb",
+    "scripts/acquire.py": "637837fdac3ff516b14277440ba8284586c7a060239abc5f07ab9f3c356595e6",
+    "scripts/challenger_develop.py": "90dd562aff1f8744f5323a79eecd457545eccfd28dfa4746ccf49e948301597e",
+    "scripts/develop.py": "cf896e5bc4a3e9f2598f002bd257749c854f271d9a385dc4598b82182c00f1a7",
+    "scripts/evaluate.py": "5213613a0b2e8b39a4d16f0470ffeb5a7d4b6e12c47880da265a99969338c336",
+    "scripts/hhem_challenger.py": "e6588fecf089536b59e87a80505ee1b2cd89da091472d7a29c9dc3223f499c50",
+    "scripts/replay_test.py": "fe92f97d465c4c9b01558fd61bf0edc57d3c35ff99a2b6b2097bb2153276e709",
+    "scripts/split.py": "e394cf61025cfdd1df3eb0228e52c309792dc62c028a9183ce0932ea62d50c24",
+    "scripts/validate.py": "7380d1e0430baded532cedb72037fa1808734479cd81b68c2c40866ec6043994",
+    "sql/01_grain.sql": "d3fc2654fec87c6a2481c08eeafc05d2001e9bd4d3b71a36bb9a07fd9e9139e6",
+    "sql/02_membership.sql": "c0b92855e6c1d856a19de091b629c99a9eb6b415c96f4db1246aa721af28d4b3",
+    "sql/03_annotation_join.sql": "af91874e56095fe57e920d4bb82e4f5fb52cf8cdf586d47b83d90eede81fc7c2",
+    "sql/04_task_model_counts.sql": "3fdfc0e0fc894192ada4548e9ebb4d926a90197f99ab826024fce6263026b7c4",
+    "sql/05_missingness.sql": "c81c45c69dac76d684930576490f7f1c793762ee16f968aefec9ee154fcb4307",
+    "sql/06_split_separation.sql": "edbb73029ac6a15b3ea5e5521a957ed76de9afba680a11f4721566856f977735",
+    "sql/07_feature_allowlist.sql": "68c543cc6417a5f8ac8da64228102ca23191236fb2944295704a27fbb0056b11",
+    "sql/08_label_aggregation.sql": "a7af36353c6608ed546e21310dbb50115680cfb7ad2147c7570080e87687b68f",
+    "sql/09_label_reconciliation.sql": "a8c1b1259a274ab4d5c44db47085a9acc59da91e9aa9769ef51ac5562ca81c5d",
+    "src/auditbudget/__init__.py": "bf20f1c29e9a462673230e4770397582c08a5662f66511bcdfa865dbfcb32ce6",
+    "src/auditbudget/calibration.py": "47528240eb4ca96da8125617667e86de438cb36bacf61c9545ae58cd54d1a9d6",
+    "src/auditbudget/coefficients.py": "e30dc4d8521d9957bf4ad10be66658cb3037851964d790cb1acaa008b4864329",
+    "src/auditbudget/content.py": "1c9ab5f3fca309086419b6c3fe92a8e4616e23970ba21a49fd97c2a4d3a5fbe5",
+    "src/auditbudget/data.py": "cdfadf61eb503348bf9a4011ff85811940712904fa6b5b35960dc8a6256b1b6a",
+    "src/auditbudget/db.py": "fad649f701fe1c9295c29cdc44348a015e2a5f07a7448d01b0bc036c77f75b6a",
+    "src/auditbudget/estimators.py": "d52a388396a377447bf4cce60b4705df8e3bbda393c704d99d3eaf50f3b480eb",
+    "src/auditbudget/evaluation.py": "526b4d759e9d03d989b740c175af65a60478efb3985c42f53e74dcb50720affb",
+    "src/auditbudget/features.py": "c925a7e570cbfea23e69a24c962976fa27af2c1ea0af29c81df0dc7bd7dbca75",
+    "src/auditbudget/labels.py": "2d1ea6357fbcd8aa87decd34de4c3f1839e5330c1cd512bd5e641285510860bc",
+    "src/auditbudget/metrics.py": "90b1c95b7833f40106dda776eb2543b781ad2b654cae081c45514089eea0dc3f",
+    "src/auditbudget/models.py": "20b7eca5fbddba4561b1501cdd277308fc457a5acd66cb95732d53476f938ed3",
+    "src/auditbudget/population.py": "9d2a9a997303264b3a0bc5f1a88e1647f3aa56ddaf925fcfff6c43d0cbfcc224",
+    "src/auditbudget/prediction.py": "7f0aed6e9e70e0b08683399e96d8f66bfdccf00d90ed7c6b3581f1688b1a0456",
+    "src/auditbudget/reference.py": "45a96ac55d5260d03015544e6aad33fa37ff6258b65e59e094ba44c2a3c7875b",
+    "src/auditbudget/replay.py": "0c8f41b367156c2c361fa496bb3a12cebc198718d33cf1d7e3fed23e717c0c13",
+    "src/auditbudget/replay_analysis.py": "d45a93db6d6f79f816de12e51763573172f9a6df4608460cc5f3012f7a58cac0",
+    "src/auditbudget/review.py": "d322beb3bc1225a7c1b6e0cded84c3c3b5f55b145a50f2bc335f848150e54aa6",
+    "src/auditbudget/sampling.py": "a2e136f73175c9fe2b7263f2c027be86a520dc30b507476f246b66f1b0477e00",
+    "src/auditbudget/splits.py": "00d3620c5c2696bd48f058aaa8d168dd1fcf88e42530c21505f9fd007ce9d113",
+    "src/auditbudget/utils.py": "6143f45355e3082746387932bea420025bb2e5d62be279353ea41bdb7265e1d0",
+    "src/auditbudget/validation.py": "6466e7fe06b8c602b36b97d395f6ea0de429054a9b50e622e33969c0ba254986",
+    "uv.lock": "27b779e599a286bab7111d324631cc763a5ae2e61e49ce94c09bf049fc2be394",
+    "data/raw/response.jsonl": "e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073",
+    "data/raw/source_info.jsonl": "0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b",
+    "data/derived/partitions.parquet": "73d93bdc7fd6f8d4a879f4f023525ae594a8069add7560a9e695db23fb7ee947",
+    "data/derived/features/input_view.parquet": "924d4591468939446cb37f36b05d38df3ce15814b3c7446fd7445806aaa3580f",
+    "data/reference/response_targets.parquet": "6879dc7335eef7fde331e228eebd68e8d4f9d3a4c1d7857349f51e8e46fd5a50",
+    "artifacts/models/selected_base.joblib": "6b485e13e10b57fd4b8ff8b9d496f0afb3d221da1f11b028a196e1c0763f66f9",
+    "artifacts/models/calibration_sigmoid.joblib": "c22553cd19824196a5075f58c2d59001741854613194e8d81b7a8650b5935fff",
+    "artifacts/models/calibration_isotonic.joblib": "def5a47bd569bbc1bc5fb0028db56870faa6930841519ac86a87b7c67b3c8981",
+    "artifacts/models/ablation_no_generator_base.joblib": "a405cb62a22d7e7a731efe1cdd5f83d74b8da702755b512b10aeb16e6092c341",
+    "artifacts/models/ablation_no_generator_calibration_sigmoid.joblib": "bff30b5d4bec25061ff17ad3e82ba375fce86dfa9c5d01c0ab2351644d0c5c53",
+    "artifacts/models/candidates/M01_overall_prior.joblib": "2de70140cf376e38d6bcf488436854c6729ddc2989fdc2e60cdf5891daf96186",
+    "artifacts/models/candidates/M02_cell_prior.joblib": "e84fdc1e651a8b46874c05d29c1a73142a71815e96e367743908030cd316d0d0",
+    "artifacts/models/challenger_calibration_sigmoid.joblib": "f10189ccf75a72a7eb4f146f74257677a2e064d2a30a14804049b4272ce97f1b",
+    "artifacts/predictions/development_predictions.parquet": "99324328abbf00d589dcc9c46c6088fc800f873cd0350552457d1982edc02337",
+    "hf_cache/hhem/model.safetensors": "634de18a38cf1e991c1acd0f7a9e0d30f7ea187fba42bb4798f862d3edd31e72",
+    "hf_cache/flan-t5-base/config.json": "7c1853dbfa0e4aac093eb109a358b6ab25fe86b7c15185a91322f0ed26f0f940",
+    "hf_cache/flan-t5-base/tokenizer.json": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+  },
+  "rule": "Official-test labels are readable only while this manifest is committed and every listed artifact hash matches. Post-lock changes to listed files are documented deviations that require re-locking and regeneration of all affected outputs."
+}
