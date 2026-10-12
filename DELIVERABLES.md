@@ -17,7 +17,7 @@ Benchmark replay using previously released reference annotations; no live human 
 | A8 | Sensitivities (constant/inverted, non-implicit, stratification, weighted good-only, calibration, generator ablation, duplicate policy, Serfling, challenger) and failure analysis | PASS | reports/failure_analysis.md, reports/tables/sensitivity_summary.csv, relative_reductions.csv, evidence/sensitivity_manifest.json |
 | A9 | Six figures + source tables, technical report, decision memo, model/sampling cards, limitations, claim ledger, two executed notebooks | PASS | reports/, decision_memo.md, evidence/claim_ledger.json, notebooks/, evidence/notebook_execution_ledger.json |
 | A10 | Fresh-copy/fresh-environment reproduction, final tests, privacy audit, local release archive and checksums, interview guide, resume-bullet candidates | PASS | evidence/reproduction.json, evidence/test_results.json, evidence/public_asset_audit.json, dist/AuditBudget_v1.0.1.zip + SHA256SUMS.txt (local, Git-ignored; tag v1.0.1 supersedes v1.0 for a figure-font rendering fix, DV05), docs/interview_guide.md, docs/resume_bullet_candidates.md |
-| Presentation | AuditBudget case study and review-budget viewer in the local Portfolio | See Portfolio repository `docs/auditbudget_presentation.md` | Portfolio evidence/auditbudget_* |
+| Presentation | AuditBudget case study, review-budget viewer (20 states), 2 executed notebooks, 9 evidence pages in the local Portfolio | PASS (Portfolio commits `01f7824`, `71047bc`; site release checks 115/115; browser 44 loads, 47/47 interactions; interaction verifier 545/0; Lighthouse case study 96/100/100/100) | Portfolio `docs/auditbudget_presentation.md`, `evidence/auditbudget_*` |
 
 ## Not done by design (separate decisions)
 

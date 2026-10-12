@@ -17,3 +17,5 @@
 | 2026-10-12 | A8 sensitivities and failures | PASS — assisted SRS coverage fails the rule at 64 groups (reported, no claim); claim eligible at 128 | reports/failure_analysis.md |
 | 2026-10-12 | A9 reports, figures, notebooks | PASS — six figures, report, memo, cards, claim ledger (215 claims), two notebooks executed from fresh kernels | evidence/claim_ledger.json, evidence/notebook_execution_ledger.json |
 | 2026-10-12 | A10 reproduction and release | PASS — fresh clone + `uv sync --frozen`; all locked artifacts reproduced (byte-identical or semantically identical); tests in clone: 95 passed in 3.29s; 4.3 min; final tests 95 passed in 3.60s | evidence/reproduction.json, evidence/test_results.json |
+| 2026-10-12 | Patch release v1.0.1 | Figure SVGs embed glyph paths (DV05); archive dist/AuditBudget_v1.0.1.zip | dist/SHA256SUMS.txt |
+| 2026-10-12 | Portfolio presentation | PASS — see DELIVERABLES.md | Portfolio docs/auditbudget_presentation.md |
