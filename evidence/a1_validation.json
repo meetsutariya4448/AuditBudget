@@ -1,0 +1,324 @@
+{
+  "stage": "A1",
+  "status": "PASS",
+  "run_utc": "2026-10-12T18:59:41+00:00",
+  "input_sha256": {
+    "response.jsonl": "e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073",
+    "source_info.jsonl": "0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b"
+  },
+  "checks": [
+    {
+      "check": "sources rows",
+      "observed": 2965,
+      "expected": 2965,
+      "pass": true
+    },
+    {
+      "check": "responses rows",
+      "observed": 17790,
+      "expected": 17790,
+      "pass": true
+    },
+    {
+      "check": "annotation rows",
+      "observed": 14289,
+      "expected": 14289,
+      "pass": true
+    },
+    {
+      "check": "duplicate keys sources",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "duplicate keys responses",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "duplicate keys response_source_model",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "duplicate keys annotations",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "responses_missing_source",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "sources_without_responses",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "annotations_missing_response",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "membership pattern (6 responses, 6 models, 6 whitelisted, 1 split)",
+      "observed": [
+        [
+          6.0,
+          6.0,
+          6.0,
+          1.0
+        ]
+      ],
+      "expected": [
+        [
+          6,
+          6,
+          6,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "check": "sources with full membership",
+      "observed": 2965,
+      "expected": 2965,
+      "pass": true
+    },
+    {
+      "check": "left join keeps response grain",
+      "observed": 17790,
+      "expected": 17790,
+      "pass": true
+    },
+    {
+      "check": "SQL primary positives (all)",
+      "observed": 7664,
+      "expected": 7664,
+      "pass": true
+    },
+    {
+      "check": "SQL test primary positives",
+      "observed": 943,
+      "expected": 943,
+      "pass": true
+    },
+    {
+      "check": "SQL test non-implicit positives",
+      "observed": 894,
+      "expected": 894,
+      "pass": true
+    },
+    {
+      "check": "Python primary positives equal SQL",
+      "observed": 7664,
+      "expected": 7664,
+      "pass": true
+    },
+    {
+      "check": "Python non-implicit positives equal SQL",
+      "observed": 7010,
+      "expected": 7010,
+      "pass": true
+    },
+    {
+      "check": "Python span total equals SQL",
+      "observed": 14289,
+      "expected": 14289,
+      "pass": true
+    },
+    {
+      "check": "every split x task x model cell equals source count",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "train task sources",
+      "observed": {
+        "Data2txt": 883,
+        "QA": 839,
+        "Summary": 793
+      },
+      "expected": {
+        "Data2txt": 883,
+        "QA": 839,
+        "Summary": 793
+      },
+      "pass": true
+    },
+    {
+      "check": "test task sources",
+      "observed": {
+        "Data2txt": 150,
+        "QA": 150,
+        "Summary": 150
+      },
+      "expected": {
+        "Data2txt": 150,
+        "QA": 150,
+        "Summary": 150
+      },
+      "pass": true
+    },
+    {
+      "check": "quality counts",
+      "observed": {
+        "good": 17617,
+        "incorrect_refusal": 144,
+        "truncated": 29
+      },
+      "expected": {
+        "good": 17617,
+        "truncated": 29,
+        "incorrect_refusal": 144
+      },
+      "pass": true
+    },
+    {
+      "check": "label type counts",
+      "observed": {
+        "Evident Baseless Info": 6237,
+        "Evident Conflict": 5324,
+        "Subtle Baseless Info": 2527,
+        "Subtle Conflict": 201
+      },
+      "expected": {
+        "Evident Conflict": 5324,
+        "Evident Baseless Info": 6237,
+        "Subtle Baseless Info": 2527,
+        "Subtle Conflict": 201
+      },
+      "pass": true
+    },
+    {
+      "check": "implicit_true spans",
+      "observed": 1928,
+      "expected": 1928,
+      "pass": true
+    },
+    {
+      "check": "due_to_null spans",
+      "observed": 1642,
+      "expected": 1642,
+      "pass": true
+    },
+    {
+      "check": "primary >= non-implicit in every split x task x model cell",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "check": "reconciliation cell total",
+      "observed": 17790,
+      "expected": 17790,
+      "pass": true
+    },
+    {
+      "check": "normalized exact duplicate groups",
+      "observed": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "check": "exact pairs crossing official split",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    }
+  ],
+  "failed": [],
+  "content_audit_seconds": 1.17,
+  "private_outputs": {
+    "data/derived/sources.parquet": "fb8fc6244417c8b94c4c2b37e7803d939c1b44b7b3243ba3cd196a201ff85f31",
+    "data/derived/responses.parquet": "f8773c56963e8e77d68e618d30ea58fea7ed98665555a8b7dcdae4a1d1accfbf",
+    "data/reference/annotations.parquet": "25743cb7fa92f6cbe60a716431f675a4d25bb8a01992b44da68ce13d32943b95",
+    "data/reference/response_targets.parquet": "6879dc7335eef7fde331e228eebd68e8d4f9d3a4c1d7857349f51e8e46fd5a50",
+    "data/derived/content_components.parquet": "d23fca7584725ab106b4aef477c87fefbb6ceb4bef3cadbd286b3018b512d26f"
+  },
+  "sql_outputs": {
+    "01_grain.sql": [
+      {
+        "tbl": "sources",
+        "n_rows": 2965,
+        "n_keys": 2965,
+        "duplicate_keys": 0
+      },
+      {
+        "tbl": "responses",
+        "n_rows": 17790,
+        "n_keys": 17790,
+        "duplicate_keys": 0
+      },
+      {
+        "tbl": "response_source_model",
+        "n_rows": 17790,
+        "n_keys": 17790,
+        "duplicate_keys": 0
+      },
+      {
+        "tbl": "annotations",
+        "n_rows": 14289,
+        "n_keys": 14289,
+        "duplicate_keys": 0
+      },
+      {
+        "tbl": "responses_missing_source",
+        "n_rows": 0,
+        "n_keys": null,
+        "duplicate_keys": null
+      },
+      {
+        "tbl": "sources_without_responses",
+        "n_rows": 0,
+        "n_keys": null,
+        "duplicate_keys": null
+      },
+      {
+        "tbl": "annotations_missing_response",
+        "n_rows": 0,
+        "n_keys": null,
+        "duplicate_keys": null
+      }
+    ],
+    "02_membership.sql": [
+      {
+        "n_responses": 6,
+        "n_models": 6,
+        "n_whitelisted": 6.0,
+        "n_splits": 1,
+        "n_sources": 2965
+      }
+    ],
+    "03_annotation_join.sql": [
+      {
+        "split": "test",
+        "joined_rows": 2700,
+        "distinct_responses": 2700,
+        "primary_positive": 943.0,
+        "nonimplicit_positive": 894.0,
+        "total_spans": 1533.0,
+        "naive_join_rows": 3290.0
+      },
+      {
+        "split": "train",
+        "joined_rows": 15090,
+        "distinct_responses": 15090,
+        "primary_positive": 6721.0,
+        "nonimplicit_positive": 6116.0,
+        "total_spans": 12756.0,
+        "naive_join_rows": 21125.0
+      }
+    ]
+  },
+  "runtime_seconds": 2.34
+}

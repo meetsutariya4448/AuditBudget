@@ -1,0 +1,208 @@
+{
+  "checks": [
+    {
+      "check": "sources in >1 partition",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "components in >1 development partition",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "official-test sources in development partitions",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "official-train sources labelled test",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "development sources in components linked to test",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "responses whose source partition is missing",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "sources with responses split across partitions",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "feature view columns all allowlisted",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "feature view forbidden columns",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "sources without six labels",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "source means not multiples of 1/6",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "official test preserved (sources)",
+      "observed": 450,
+      "expected": 450,
+      "pass": true
+    },
+    {
+      "check": "feature view rows",
+      "observed": 17790,
+      "expected": 17790,
+      "pass": true
+    },
+    {
+      "check": "calibration support gate (>=150 sources, both classes)",
+      "observed": 377,
+      "expected": ">=150",
+      "pass": true
+    }
+  ],
+  "sql_06": [
+    {
+      "check_name": "sources in >1 partition",
+      "violations": 0
+    },
+    {
+      "check_name": "components in >1 development partition",
+      "violations": 0
+    },
+    {
+      "check_name": "official-test sources in development partitions",
+      "violations": 0
+    },
+    {
+      "check_name": "official-train sources labelled test",
+      "violations": 0
+    },
+    {
+      "check_name": "development sources in components linked to test",
+      "violations": 0
+    },
+    {
+      "check_name": "responses whose source partition is missing",
+      "violations": 0
+    },
+    {
+      "check_name": "sources with responses split across partitions",
+      "violations": 0
+    }
+  ],
+  "sql_07": [
+    {
+      "column_name": "response_id",
+      "allowlisted": true,
+      "forbidden": false
+    },
+    {
+      "column_name": "source_id",
+      "allowlisted": true,
+      "forbidden": false
+    },
+    {
+      "column_name": "task_type",
+      "allowlisted": true,
+      "forbidden": false
+    },
+    {
+      "column_name": "model",
+      "allowlisted": true,
+      "forbidden": false
+    },
+    {
+      "column_name": "context_text",
+      "allowlisted": true,
+      "forbidden": false
+    },
+    {
+      "column_name": "question_text",
+      "allowlisted": true,
+      "forbidden": false
+    },
+    {
+      "column_name": "response_text",
+      "allowlisted": true,
+      "forbidden": false
+    },
+    {
+      "column_name": "source_info_is_dict",
+      "allowlisted": true,
+      "forbidden": false
+    },
+    {
+      "column_name": "n_structured_fields",
+      "allowlisted": true,
+      "forbidden": false
+    },
+    {
+      "column_name": "n_null_structured_fields",
+      "allowlisted": true,
+      "forbidden": false
+    }
+  ],
+  "sql_08": [
+    {
+      "official_split": "test",
+      "partition": "test",
+      "n_sources": 450,
+      "n_labels": 2700.0,
+      "sources_without_six_labels": 0,
+      "non_sixth_means": 0,
+      "note": "label sums omitted for test rows"
+    },
+    {
+      "official_split": "train",
+      "partition": "calibration",
+      "n_sources": 377,
+      "n_labels": 2262.0,
+      "sources_without_six_labels": 0,
+      "non_sixth_means": 0,
+      "note": "label sums omitted for test rows"
+    },
+    {
+      "official_split": "train",
+      "partition": "fit",
+      "n_sources": 1634,
+      "n_labels": 9804.0,
+      "sources_without_six_labels": 0,
+      "non_sixth_means": 0,
+      "note": "label sums omitted for test rows"
+    },
+    {
+      "official_split": "train",
+      "partition": "tune",
+      "n_sources": 504,
+      "n_labels": 3024.0,
+      "sources_without_six_labels": 0,
+      "non_sixth_means": 0,
+      "note": "label sums omitted for test rows"
+    }
+  ]
+}

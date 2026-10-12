@@ -1,0 +1,292 @@
+{
+  "stage": "A2",
+  "status": "PASS",
+  "created_utc": "2026-10-12T19:01:33+00:00",
+  "policy": "P90 content components (exact canonical OR 5-shingle Jaccard >= 0.90), salt AuditBudget-dev-v1, snapped whole-component boundaries",
+  "purged_development_sources": 0,
+  "multi_source_components_in_development": 1,
+  "counts_sources": {
+    "fit": 1634,
+    "tune": 504,
+    "calibration": 377,
+    "purged": 0,
+    "test": 450
+  },
+  "counts_by_task": [
+    {
+      "partition": "fit",
+      "Data2txt": 574,
+      "QA": 545,
+      "Summary": 515,
+      "total_sources": 1634,
+      "total_responses": 9804
+    },
+    {
+      "partition": "tune",
+      "Data2txt": 177,
+      "QA": 168,
+      "Summary": 159,
+      "total_sources": 504,
+      "total_responses": 3024
+    },
+    {
+      "partition": "calibration",
+      "Data2txt": 132,
+      "QA": 126,
+      "Summary": 119,
+      "total_sources": 377,
+      "total_responses": 2262
+    },
+    {
+      "partition": "purged",
+      "Data2txt": 0,
+      "QA": 0,
+      "Summary": 0,
+      "total_sources": 0,
+      "total_responses": 0
+    },
+    {
+      "partition": "test",
+      "Data2txt": 150,
+      "QA": 150,
+      "Summary": 150,
+      "total_sources": 450,
+      "total_responses": 2700
+    }
+  ],
+  "nominal_quotas_pre_purge": {
+    "Data2txt": [
+      574,
+      177,
+      132
+    ],
+    "QA": [
+      545,
+      168,
+      126
+    ],
+    "Summary": [
+      515,
+      159,
+      119
+    ],
+    "total": [
+      1634,
+      504,
+      377
+    ]
+  },
+  "post_purge_quotas": {
+    "Data2txt": [
+      574,
+      177,
+      132
+    ],
+    "QA": [
+      545,
+      168,
+      126
+    ],
+    "Summary": [
+      515,
+      159,
+      119
+    ]
+  },
+  "actual_vs_quota": [
+    {
+      "stratum": "Data2txt",
+      "sources": 883,
+      "components": 883,
+      "quota_fit": 574,
+      "quota_tune": 177,
+      "quota_calibration": 132,
+      "actual_fit": 574,
+      "actual_tune": 177,
+      "actual_calibration": 132,
+      "deviation_fit": 0,
+      "deviation_tune": 0,
+      "deviation_calibration": 0
+    },
+    {
+      "stratum": "QA",
+      "sources": 839,
+      "components": 839,
+      "quota_fit": 545,
+      "quota_tune": 168,
+      "quota_calibration": 126,
+      "actual_fit": 545,
+      "actual_tune": 168,
+      "actual_calibration": 126,
+      "deviation_fit": 0,
+      "deviation_tune": 0,
+      "deviation_calibration": 0
+    },
+    {
+      "stratum": "Summary",
+      "sources": 793,
+      "components": 792,
+      "quota_fit": 515,
+      "quota_tune": 159,
+      "quota_calibration": 119,
+      "actual_fit": 515,
+      "actual_tune": 159,
+      "actual_calibration": 119,
+      "deviation_fit": 0,
+      "deviation_tune": 0,
+      "deviation_calibration": 0
+    }
+  ],
+  "largest_remainder_check": {
+    "Data2txt": [
+      574,
+      177,
+      132
+    ],
+    "QA": [
+      545,
+      168,
+      126
+    ],
+    "Summary": [
+      515,
+      159,
+      119
+    ]
+  },
+  "calibration_folds_sources": {
+    "0": 95,
+    "1": 94,
+    "2": 94,
+    "3": 94
+  },
+  "calibration_support_gate": {
+    "calibration_sources": 377,
+    "calibration_positive_responses": 1016,
+    "calibration_negative_responses": 1246,
+    "min_sources": 150,
+    "pass": true
+  },
+  "isotonic_support_gate": {
+    "min_sources": 200,
+    "min_pos": 250,
+    "min_neg": 250,
+    "pass": true
+  },
+  "duplicate_policy_sensitivity": {
+    "partitions_identical_to_P90": {
+      "P95": true,
+      "EXACT": true
+    },
+    "consequence": "no sensitivity refit required when identical (protocol D11)"
+  },
+  "membership_hashes": {
+    "fit": "1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7",
+    "tune": "307a28b91f0bf81e6d44e3888a805f9a533078f93dadfb3d91d62ac82f08a5bf",
+    "calibration": "78a02574198c467ebc180289eddbb1922cb2174be952bbaf5c73a755564d5016",
+    "purged": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test": "b247fbeb4c6d1b97a8ee5b3c3f2a70c7b99c43b067baf97fbc8007991af9485f"
+  },
+  "partitions_file_sha256": "73d93bdc7fd6f8d4a879f4f023525ae594a8069add7560a9e695db23fb7ee947",
+  "feature_view_sha256": "924d4591468939446cb37f36b05d38df3ce15814b3c7446fd7445806aaa3580f",
+  "feature_view_columns": [
+    "response_id",
+    "source_id",
+    "task_type",
+    "model",
+    "context_text",
+    "question_text",
+    "response_text",
+    "source_info_is_dict",
+    "n_structured_fields",
+    "n_null_structured_fields"
+  ],
+  "checks": [
+    {
+      "check": "sources in >1 partition",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "components in >1 development partition",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "official-test sources in development partitions",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "official-train sources labelled test",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "development sources in components linked to test",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "responses whose source partition is missing",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "sources with responses split across partitions",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "feature view columns all allowlisted",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "feature view forbidden columns",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "sources without six labels",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "source means not multiples of 1/6",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "check": "official test preserved (sources)",
+      "observed": 450,
+      "expected": 450,
+      "pass": true
+    },
+    {
+      "check": "feature view rows",
+      "observed": 17790,
+      "expected": 17790,
+      "pass": true
+    },
+    {
+      "check": "calibration support gate (>=150 sources, both classes)",
+      "observed": 377,
+      "expected": ">=150",
+      "pass": true
+    }
+  ],
+  "failed": [],
+  "note": "Row-level membership (source IDs) is private in data/derived/partitions.parquet; this manifest holds counts and hashes only."
+}

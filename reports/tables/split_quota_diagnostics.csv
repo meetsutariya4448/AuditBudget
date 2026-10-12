@@ -1,0 +1,4 @@
+stratum,sources,components,quota_fit,quota_tune,quota_calibration,actual_fit,actual_tune,actual_calibration,deviation_fit,deviation_tune,deviation_calibration
+Data2txt,883,883,574,177,132,574,177,132,0,0,0
+QA,839,839,545,168,126,545,168,126,0,0,0
+Summary,793,792,515,159,119,515,159,119,0,0,0

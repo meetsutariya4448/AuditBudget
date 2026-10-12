@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "verified_utc": "2026-10-12T18:56:17+00:00",
+  "repository": "https://github.com/ParticleMedia/RAGTruth",
+  "license": {
+    "file": "data/raw/RAGTruth_LICENSE.txt",
+    "sha256": "b7fd7d6bdfe0cbba63c63a310914beb4a4acb8bf08da73849219f45385f5b244",
+    "spdx": "MIT"
+  },
+  "files": {
+    "response.jsonl": {
+      "path": "data/raw/response.jsonl",
+      "bytes": 21458735,
+      "sha256": "e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073",
+      "git_blob_sha1": "f9ae5913fb9976684f3e13be3cd3465062db54cc",
+      "acquisition": "existing local copy",
+      "pinned_sha256": "e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073",
+      "pinned_bytes": 21458735,
+      "pinned_git_blob_sha1": "f9ae5913fb9976684f3e13be3cd3465062db54cc",
+      "matches_pins": true
+    },
+    "source_info.jsonl": {
+      "path": "data/raw/source_info.jsonl",
+      "bytes": 15117971,
+      "sha256": "0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b",
+      "git_blob_sha1": "119277774009f110aa58596b93f9512f62594a89",
+      "acquisition": "existing local copy",
+      "pinned_sha256": "0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b",
+      "pinned_bytes": 15117971,
+      "pinned_git_blob_sha1": "119277774009f110aa58596b93f9512f62594a89",
+      "matches_pins": true
+    }
+  },
+  "upstream_provenance": {
+    "retrieved_utc": "2026-10-12T18:56:14+00:00",
+    "response.jsonl": {
+      "commit_history": [
+        {
+          "sha": "1d52a81c9e28e79e252a1945d858eb8dfd975c23",
+          "date": "2024-02-04T14:34:34Z",
+          "message": "update data"
+        },
+        {
+          "sha": "87081c533b0019674c46cdad1b8de746c9902db5",
+          "date": "2024-01-15T08:21:10Z",
+          "message": "release dataset"
+        }
+      ]
+    },
+    "source_info.jsonl": {
+      "commit_history": [
+        {
+          "sha": "1d52a81c9e28e79e252a1945d858eb8dfd975c23",
+          "date": "2024-02-04T14:34:34Z",
+          "message": "update data"
+        },
+        {
+          "sha": "2a7873e65c99173932c475c1891174adf058515a",
+          "date": "2024-01-19T06:55:21Z",
+          "message": "fix typo"
+        },
+        {
+          "sha": "87081c533b0019674c46cdad1b8de746c9902db5",
+          "date": "2024-01-15T08:21:10Z",
+          "message": "release dataset"
+        }
+      ]
+    },
+    "latest_data_commit": "1d52a81c9e28e79e252a1945d858eb8dfd975c23",
+    "blob_ids_at_latest_data_commit": {
+      "response.jsonl": "f9ae5913fb9976684f3e13be3cd3465062db54cc",
+      "source_info.jsonl": "119277774009f110aa58596b93f9512f62594a89"
+    },
+    "main_head_at_retrieval": "c103204b9ce28d6bbad859304bf30de72b8ed8fe",
+    "blob_ids_at_main_head": {
+      "response.jsonl": "f9ae5913fb9976684f3e13be3cd3465062db54cc",
+      "source_info.jsonl": "119277774009f110aa58596b93f9512f62594a89"
+    },
+    "status": "retrieved",
+    "blob_match_latest_data_commit": true,
+    "blob_match_main_head": true
+  },
+  "rule": "SHA-256 pins are authoritative; commit metadata is supplementary provenance."
+}

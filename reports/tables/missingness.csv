@@ -1,0 +1,18 @@
+field,n
+annotations.due_to_null,1642.0
+annotations.due_to_null flag missing,0.0
+annotations.implicit_true,1928.0
+annotations.implicit_true flag missing,0.0
+annotations.meta null,89.0
+label_type=Evident Baseless Info,6237.0
+label_type=Evident Conflict,5324.0
+label_type=Subtle Baseless Info,2527.0
+label_type=Subtle Conflict,201.0
+quality=good,17617.0
+quality=incorrect_refusal,144.0
+quality=truncated,29.0
+responses.response_text blank,0.0
+responses.temperature null,0.0
+sources.context_text blank,0.0
+sources.question_text blank (QA),0.0
+sources.structured null-like fields (Data2txt/QA),168.0

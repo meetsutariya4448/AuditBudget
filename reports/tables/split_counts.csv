@@ -1,0 +1,6 @@
+partition,Data2txt,QA,Summary,total_sources,total_responses
+fit,574,545,515,1634,9804
+tune,177,168,159,504,3024
+calibration,132,126,119,377,2262
+purged,0,0,0,0,0
+test,150,150,150,450,2700

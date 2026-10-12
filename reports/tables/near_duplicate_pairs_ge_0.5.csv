@@ -1,0 +1,6 @@
+pair_rank,jaccard,intersection_shingles,task_i,task_j,official_split_i,official_split_j
+1,1.0,165,Summary,Summary,train,train
+2,0.847737,618,Summary,Summary,train,train
+3,0.58156,492,Summary,Summary,train,train
+4,0.542443,262,Summary,Summary,train,train
+5,0.528662,332,Summary,Summary,train,train

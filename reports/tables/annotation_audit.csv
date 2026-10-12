@@ -1,0 +1,18 @@
+field,value,count
+label_type,Evident Baseless Info,6237
+label_type,Evident Conflict,5324
+label_type,Subtle Baseless Info,2527
+label_type,Subtle Conflict,201
+implicit_true,true,1928
+due_to_null,true,1642
+meta_null,null,89
+implicit_flag_missing,missing,0
+null_flag_missing,missing,0
+spans_total,all,14289
+responses_with_spans,all,7664
+responses_with_multiple_spans,all,3526
+responses_mixed_implicit,all,815
+responses_only_implicit,all,654
+quality,good,17617
+quality,incorrect_refusal,144
+quality,truncated,29
