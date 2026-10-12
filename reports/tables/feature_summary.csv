@@ -1,0 +1,13 @@
+config_id,family,n_features,include_generator,fit_source_sha256,response_vocabulary_size,cosine_vocabulary_size,source_vocabulary_size
+M01_overall_prior,overall_prior,0,True,,,,
+M02_cell_prior,cell_prior,18,True,,,,
+M03_logA_C0.1,logistic_A,32010,True,1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7,32000.0,,
+M04_logA_C1,logistic_A,32010,True,1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7,32000.0,,
+M05_logA_C10,logistic_A,32010,True,1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7,32000.0,,
+M06_logB_C0.1,logistic_B,48020,True,1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7,32000.0,19400.0,16000.0
+M07_logB_C1,logistic_B,48020,True,1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7,32000.0,19400.0,16000.0
+M08_logB_C10,logistic_B,48020,True,1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7,32000.0,19400.0,16000.0
+M09_hgb_L7_l2_0,hgb,13,True,1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7,,19400.0,
+M10_hgb_L7_l2_1,hgb,13,True,1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7,,19400.0,
+M11_hgb_L15_l2_0,hgb,13,True,1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7,,19400.0,
+M12_hgb_L15_l2_1,hgb,13,True,1a636a5f43f2157078dede0f32cba33ed54166b31b3d433e4ffc450396613fb7,,19400.0,

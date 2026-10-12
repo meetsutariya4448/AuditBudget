@@ -1,0 +1,56 @@
+{
+  "selected_config_id": "M07_logB_C1",
+  "selected_family": "logistic_B",
+  "selected_params": {
+    "C": 1.0
+  },
+  "selection_rule": "lowest tune log loss, tie tolerance 1e-4, simplicity order",
+  "base_fingerprint": "097dfbaee8db3be145983685dccb080b2e0f8fbd0e4cfe7a0d32ea221be6c333",
+  "base_artifact": "artifacts/models/selected_base.joblib",
+  "primary_calibration": {
+    "method": "sigmoid",
+    "a_slope": 0.9649462931425394,
+    "b_intercept": 0.04100894963997254,
+    "constant_fallback": false,
+    "n": 2262,
+    "n_pos": 1016
+  },
+  "isotonic_supported": true,
+  "isotonic_params": {
+    "method": "isotonic",
+    "n_thresholds": 60,
+    "n": 2262
+  },
+  "lambda_global": 1.0,
+  "lambda_pair": 1.0,
+  "sensitivity_lambdas": {
+    "raw_global": 1.0,
+    "raw_pair": 1.0,
+    "isotonic_global": 1.0,
+    "isotonic_pair": 1.0,
+    "ablation_global": 1.0,
+    "ablation_pair": 0.75
+  },
+  "pair": {
+    "A": "gpt-4-0613",
+    "B": "llama-2-7b-chat",
+    "direction": "A minus B"
+  },
+  "constant_score_c": 0.4468692637160922,
+  "constant_score_source": "M01 overall prior (Beta(1,1)-smoothed fit prevalence)",
+  "ablation": {
+    "config_id": "M07_logB_C1_noGEN",
+    "fingerprint": "1634521c502489a62402f7a4eb048476005abe113a571d2d0c3dfafff5ff22e1",
+    "calibration": {
+      "method": "sigmoid",
+      "a_slope": 1.0059354618650542,
+      "b_intercept": 0.07037241009973766,
+      "constant_fallback": false,
+      "n": 2262,
+      "n_pos": 1016
+    },
+    "fit_wall_seconds": 6.726,
+    "fit_peak_extra_rss_mib": 38.0
+  },
+  "tune_reuse_note": "tune predictions were used for model selection and coefficient selection; tune metrics are optimistic development evidence, not held-out claims"
+}

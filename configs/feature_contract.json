@@ -20,7 +20,7 @@
   },
   "feature_set_B": {
     "includes": "feature_set_A",
-    "source_tfidf": {"analyzer": "word", "ngram_range": [1, 2], "min_df": 3, "max_features": 16000, "lowercase": true, "dtype": "float32", "fit_on": "fit-partition unique source contexts (one document per source; question appended for QA)"},
+    "source_tfidf": {"analyzer": "word", "ngram_range": [1, 2], "min_df": 3, "max_features": 16000, "lowercase": true, "dtype": "float32", "fit_on": "fit-partition unique source contexts (one document per source; the QA question is already inside the serialized QA context, so it is not appended again)"},
     "shared_vocab_cosine": "unigram TF-IDF (min_df=3, max_features=32000) fitted on fit-partition contexts plus fit-partition responses; cosine(context, response)",
     "numeric": ["token_overlap: share of response word types present in context", "log1p(context word count)", "length_ratio: response words / (context words + 1)", "absent_digit_fraction: share of response number tokens absent from context tokens (0 when response has no numbers) plus has_numbers indicator", "absent_capitalized_fraction: share of response capitalized word types absent from context (casefolded) (0 when none)", "n_structured_fields", "n_null_structured_fields", "question_overlap: share of question word types present in response (0 when no question)"],
     "numeric_scaling": "StandardScaler fitted on fit partition only",
