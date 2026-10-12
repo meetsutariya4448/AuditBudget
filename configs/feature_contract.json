@@ -1,0 +1,37 @@
+{
+  "contract_id": "AuditBudget-features-v1",
+  "prediction_time": "after a generated response exists, before reference review",
+  "feature_view_columns_allowed": ["response_id", "source_id", "task_type", "model", "context_text", "question_text", "response_text", "source_info_is_dict", "n_structured_fields", "n_null_structured_fields"],
+  "keys_not_predictors": ["response_id", "source_id"],
+  "forbidden_columns": ["labels", "spans", "span_text", "start", "end", "label_type", "implicit_true", "due_to_null", "meta", "quality", "y_primary", "y_nonimplicit", "n_spans", "split", "dev_partition", "temperature", "source", "prompt", "reference_answer"],
+  "exclusion_reasons": {
+    "temperature": "legitimately recorded generation metadata but excluded from the primary design to avoid an unnecessary metadata shortcut (doc 04)",
+    "source": "dataset-of-origin tag (CNN/DM, Recent News, MARCO, Yelp) is not in the doc-04 allowlist",
+    "prompt": "generator instruction text duplicating the context; not in the doc-04 allowlist (context_text and question_text are used instead)",
+    "split": "official partition / development partition identifiers are keys, not predictors"
+  },
+  "context_serialization": "Summary: source_info string. QA/Data2txt: json.dumps(source_info, sort_keys=True, ensure_ascii=False, separators=(',', ':')) with explicit nulls. question_text = QA question else empty string. Never substitutes gold answers or annotator commentary.",
+  "structured_field_counts": "n_structured_fields = number of top-level keys in dict source_info (0 for Summary); n_null_structured_fields = number of top-level values that are null, empty string, empty list or empty dict (source-side nulls, never the annotation due_to_null flag)",
+  "feature_set_A": {
+    "response_tfidf": {"analyzer": "word", "ngram_range": [1, 2], "min_df": 3, "max_features": 32000, "lowercase": true, "token_pattern": "(?u)\\b\\w\\w+\\b", "dtype": "float32", "norm": "l2", "sublinear_tf": false, "fit_on": "fit-partition responses only"},
+    "indicators": "one-hot task (3) and generator (6)",
+    "numeric": ["log1p(response word count)"],
+    "numeric_scaling": "StandardScaler fitted on fit partition only"
+  },
+  "feature_set_B": {
+    "includes": "feature_set_A",
+    "source_tfidf": {"analyzer": "word", "ngram_range": [1, 2], "min_df": 3, "max_features": 16000, "lowercase": true, "dtype": "float32", "fit_on": "fit-partition unique source contexts (one document per source; question appended for QA)"},
+    "shared_vocab_cosine": "unigram TF-IDF (min_df=3, max_features=32000) fitted on fit-partition contexts plus fit-partition responses; cosine(context, response)",
+    "numeric": ["token_overlap: share of response word types present in context", "log1p(context word count)", "length_ratio: response words / (context words + 1)", "absent_digit_fraction: share of response number tokens absent from context tokens (0 when response has no numbers) plus has_numbers indicator", "absent_capitalized_fraction: share of response capitalized word types absent from context (casefolded) (0 when none)", "n_structured_fields", "n_null_structured_fields", "question_overlap: share of question word types present in response (0 when no question)"],
+    "numeric_scaling": "StandardScaler fitted on fit partition only",
+    "interpretation": "numeric absence is a proxy, not proof of contradiction"
+  },
+  "hgb_features": {
+    "numeric": "all feature_set_B numeric features (unscaled) including shared_vocab_cosine and log1p(response word count)",
+    "categorical": ["task_type", "model"],
+    "missing_values": "none expected; fit-only median imputation with missing indicators applied if any appear"
+  },
+  "generator_id_ablation": "drop the six generator indicators (or categorical model feature / generator cell dimension) from the selected family; same hyperparameters; refit on fit, recalibrate on calibration",
+  "sparse_policy": "scipy.sparse CSR float32; no dense representation of TF-IDF columns",
+  "provenance": "every fitted transform records SHA-256 of the ordered fit-source ID list and contract_id"
+}

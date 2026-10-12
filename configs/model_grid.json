@@ -1,0 +1,28 @@
+{
+  "grid_id": "AuditBudget-grid-v1",
+  "max_configurations": 12,
+  "selection_metric": "tune response-level log loss (eps 1e-8)",
+  "tie_tolerance": 1e-4,
+  "simplicity_order": ["overall_prior", "cell_prior", "logistic_A", "logistic_B", "hgb"],
+  "secondary_tie_rule": "lower C (logistic) or fewer max_leaf_nodes then lower l2 (HGB)",
+  "no_rebalancing": true,
+  "configurations": [
+    {"config_id": "M01_overall_prior", "family": "overall_prior", "params": {"smoothing": "Beta(1,1)"}},
+    {"config_id": "M02_cell_prior", "family": "cell_prior", "params": {"smoothing": "Beta(1,1)", "cells": "task x generator", "fallback": "overall prior for absent cells"}},
+    {"config_id": "M03_logA_C0.1", "family": "logistic_A", "params": {"C": 0.1}},
+    {"config_id": "M04_logA_C1", "family": "logistic_A", "params": {"C": 1.0}},
+    {"config_id": "M05_logA_C10", "family": "logistic_A", "params": {"C": 10.0}},
+    {"config_id": "M06_logB_C0.1", "family": "logistic_B", "params": {"C": 0.1}},
+    {"config_id": "M07_logB_C1", "family": "logistic_B", "params": {"C": 1.0}},
+    {"config_id": "M08_logB_C10", "family": "logistic_B", "params": {"C": 10.0}},
+    {"config_id": "M09_hgb_L7_l2_0", "family": "hgb", "params": {"max_leaf_nodes": 7, "l2_regularization": 0.0}},
+    {"config_id": "M10_hgb_L7_l2_1", "family": "hgb", "params": {"max_leaf_nodes": 7, "l2_regularization": 1.0}},
+    {"config_id": "M11_hgb_L15_l2_0", "family": "hgb", "params": {"max_leaf_nodes": 15, "l2_regularization": 0.0}},
+    {"config_id": "M12_hgb_L15_l2_1", "family": "hgb", "params": {"max_leaf_nodes": 15, "l2_regularization": 1.0}}
+  ],
+  "fixed_settings": {
+    "logistic": {"solver": "liblinear", "l1_ratio": 0.0, "max_iter": 2000, "random_state": 20261012, "class_weight": null, "note": "scikit-learn 1.9 deprecates `penalty`; l1_ratio=0 is the L2 penalty. liblinear also penalises the intercept (intercept_scaling=1)."},
+    "hgb": {"learning_rate": 0.05, "max_iter": 150, "early_stopping": false, "random_state": 20261012, "categorical": "task and generator native categorical features"}
+  },
+  "resource_fallback": "pretest only: response/source TF-IDF caps 32000/16000 -> 16000/8000 with identical search budget and splits; record any use as a deviation"
+}

@@ -1,0 +1,23 @@
+# environments and caches
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# private data: raw passages, row-level references, feature views (contain text)
+data/raw/*
+!data/raw/README.md
+data/derived/
+data/reference/
+
+# fitted artifacts and row-level predictions/replay records (vocabularies can expose passages)
+artifacts/
+hf_cache/
+
+# local release products and scratch
+dist/
+build/
+scratch/

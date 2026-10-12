@@ -1,0 +1,37 @@
+[project]
+name = "auditbudget"
+version = "1.0.0"
+description = "Human-Anchored AI Evaluation Under Limited Review Budgets: a reproducible finite-population benchmark-replay study on RAGTruth."
+readme = "README.md"
+requires-python = "==3.12.*"
+license = { text = "MIT" }
+authors = [{ name = "Meet Sutariya" }]
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "pyarrow",
+    "scikit-learn",
+    "duckdb",
+    "matplotlib",
+    "psutil",
+    "joblib",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+notebooks = ["ipykernel", "nbclient", "nbformat"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/auditbudget"]
+
+[tool.uv]
+default-groups = ["dev", "notebooks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

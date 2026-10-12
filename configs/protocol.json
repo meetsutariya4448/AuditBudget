@@ -1,0 +1,150 @@
+{
+  "protocol_id": "AuditBudget-protocol-v1",
+  "frozen_on": "2026-10-12",
+  "status": "A0 research/target freeze; committed before any data processing, vocabulary fitting or model fitting",
+  "blueprint": {
+    "location": "AuditBudget_Project_Blueprint (planning package, SHA256SUMS.txt verified 2026-10-12)",
+    "controlling_documents": ["03_statistical_estimands_and_sampling.md", "05_review_budget_experiment.md", "15_final_build_specification.md"],
+    "milestone_document": "11_implementation_milestones.md",
+    "scope": "polished core; optional HHEM challenger attempted only through the A6 gate"
+  },
+  "prior_label_access_disclosure": "Aggregate RAGTruth label counts (including official-test task x generator span-positive counts, 943 primary and 894 non-implicit test positives) were inspected during earlier research and blueprint planning. No pristine blindness is claimed. Locks prevent new outcome-driven choices; they do not erase earlier aggregate inspection.",
+  "data": {
+    "repository": "https://github.com/ParticleMedia/RAGTruth",
+    "files": {
+      "response.jsonl": {"bytes": 21458735, "records": 17790, "sha256": "e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073", "git_blob_sha1": "f9ae5913fb9976684f3e13be3cd3465062db54cc"},
+      "source_info.jsonl": {"bytes": 15117971, "records": 2965, "sha256": "0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b", "git_blob_sha1": "119277774009f110aa58596b93f9512f62594a89"}
+    },
+    "hash_rule": "SHA-256 pins are mandatory; changed bytes stop processing and require a declared version deviation. Commit metadata is supplementary provenance."
+  },
+  "population": {
+    "primary": "All 450 official-test sources x 6 historical generators = 2,700 responses, every quality category included",
+    "sampling_unit": "source (group of six responses)",
+    "observation_unit": "annotated response",
+    "N_groups": 450,
+    "responses_per_group": 6,
+    "generators_fixed_order": ["gpt-4-0613", "gpt-3.5-turbo-0613", "mistral-7B-instruct", "llama-2-7b-chat", "llama-2-13b-chat", "llama-2-70b-chat"],
+    "tasks_fixed_order": ["Data2txt", "QA", "Summary"]
+  },
+  "labels": {
+    "primary": "Y=1 if the response annotation list contains any span (any label_type), including implicit_true spans; multiple spans give one positive response",
+    "sensitivity_nonimplicit": "Y=1 if any span has implicit_true == false; mixed-category responses stay positive",
+    "allowed_label_types": ["Evident Conflict", "Evident Baseless Info", "Subtle Baseless Info", "Subtle Conflict"],
+    "missing_flag_policy": "missing implicit_true/due_to_null default to false (author schema); non-boolean values fail validation",
+    "quality": "good / truncated / incorrect_refusal kept as reference-side metadata; never a predictor; refusal and truncation are not automatic positive or negative grounding labels",
+    "semantics": "Annotated grounding violation relative to the supplied context; not general factual falsehood, not task failure, not refusal"
+  },
+  "targets": {
+    "theta_global": "mean over 450 test sources of Y_g = mean of six binary primary labels (= response-average rate)",
+    "delta_pair": {"A": "gpt-4-0613", "B": "llama-2-7b-chat", "definition": "mean over sources of Y_gA - Y_gB", "domain": [-1, 1], "status": "secondary"},
+    "theta_nonimplicit": "same as theta_global with non-implicit labels (sensitivity)",
+    "theta_good_weighted": "response-average primary rate among quality=='good' responses using known full-frame eligibility weights a_g=K_g/M (polished sensitivity)"
+  },
+  "development": {
+    "official_train_only": true,
+    "partitions": {"fit": 0.65, "tune": 0.20, "calibration": 0.15},
+    "nominal_quotas_pre_purge": {"Data2txt": [574, 177, 132], "QA": [545, 168, 126], "Summary": [515, 159, 119], "total": [1634, 504, 377]},
+    "quota_rule": "largest remainder within each task-signature stratum computed on the post-purge source count; remainder ties broken in fit, tune, calibration order",
+    "assignment": "components ordered by SHA-256(salt + canonical component id) within task-signature strata; cumulative source boundaries snapped to the nearest whole-component boundary, earlier boundary on exact ties",
+    "salt": "AuditBudget-dev-v1",
+    "canonical_component_id": "lexicographically smallest source_id in the component",
+    "calibration_support_gate": "at least 150 calibration sources and both label classes, otherwise documented pretest design revision",
+    "refit_on_fit_plus_tune": false
+  },
+  "content_audit": {
+    "canonicalization": "source_info serialized (strings as-is; dicts as sorted-key JSON, ensure_ascii=false, separators (',',':'), explicit nulls), Unicode NFC, casefold, whitespace runs collapsed to one space, stripped",
+    "tokens": "regex \\w+ over canonical text (Unicode)",
+    "near_duplicate_rule": "word 5-shingle sets, exact Jaccard >= 0.90, both sources >= 50 canonical word tokens; shorter sources use exact canonical equality only",
+    "method": "exact all-pair Jaccard via sparse shingle-incidence matrix products (no approximate MinHash)",
+    "primary_policy": "P90: exact canonical equality OR near-duplicate Jaccard >= 0.90; connected components via union-find",
+    "sensitivity_policies": ["P95: exact OR Jaccard >= 0.95", "EXACT: exact canonical equality only"],
+    "test_purge": "every development source in a P90 component containing an official-test source is excluded from fit/tune/calibration; every official-test source is preserved",
+    "duplicate_policy_sensitivity": "compare component structure and partitions under P95/EXACT; if a policy changes development membership, one frozen sensitivity refit of the selected configuration (same hyperparameters, recalibrated, coefficient reselected on its own tune) is evaluated after lock; also descriptive test metrics by whether a test source had a purged development neighbour (NA if none)"
+  },
+  "features": "configs/feature_contract.json",
+  "model_grid": "configs/model_grid.json",
+  "calibration": {
+    "primary": "sigmoid (Platt) map fitted on calibration sources only, input = logit of raw selected-model probability (clipped to [1e-8, 1-1e-8]); Platt target smoothing (N+ +1)/(N+ +2), 1/(N- +2) as in scikit-learn",
+    "constant_score_fallback": "if raw calibration scores have zero variance, intercept-only map returning Beta(1,1)-smoothed calibration prevalence (pos+1)/(n+2)",
+    "oof_diagnostics": "4 source-group folds over calibration sources (fold = SHA-256(salt+'calfold'+component id) order, round-robin); final map refitted on all calibration sources",
+    "base_model_refit": "prohibited; calibrator receives scores only",
+    "raw_scores": "retained as registered calibration sensitivity",
+    "isotonic_support_gate": "attempt only if >=200 calibration sources and >=250 positive and >=250 negative calibration responses; sensitivity only"
+  },
+  "coefficients": {
+    "grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "criterion": "population-style residual variance with divisor (n_tune_sources - 1) of R_g = Y_g - lambda F_g over tune sources (global) and R_g = D_g - lambda G_g (pair), using calibrated primary scores",
+    "tie_tolerance_absolute": 1e-12,
+    "tie_rule": "smaller lambda",
+    "sensitivity_variant_rule": "raw-score, isotonic (if supported), generator-ID-ablation and duplicate-policy variants each get a lambda chosen by the same tune rule before lock; lambda=1 is also reported for each"
+  },
+  "designs": {
+    "SRS": "simple random sample of n distinct test sources without replacement; inclusion probability n/N",
+    "STRAT": "independent SRS within tasks (N_h=150) with proportional largest-remainder allocation, alphabetical tie order Data2txt/QA/Summary",
+    "allocations": {"16": [6, 5, 5], "32": [11, 11, 10], "64": [22, 21, 21], "128": [43, 43, 42], "256": [86, 85, 85], "450": [150, 150, 150]},
+    "budgets_groups": [16, 32, 64, 128, 256],
+    "census": 450,
+    "labels_revealed_per_group": 6
+  },
+  "estimators": {
+    "human_only": "lambda=0",
+    "basic_assisted": "lambda=1",
+    "fixed_shrinkage": "lambda=lambda_global (development-selected, frozen)",
+    "pair": "D/G with lambda in {0, 1, lambda_pair}",
+    "srs_point": "lambda * mean_U(F) + mean_S(R)",
+    "srs_variance": "(1 - n/N) * s_R^2 / n with s_R^2 divisor n-1",
+    "strat_point": "sum_h W_h [lambda mean_Uh(F) + mean_Sh(R)]",
+    "strat_variance": "sum_h W_h^2 (1 - n_h/N_h) s_Rh^2 / n_h",
+    "weighted": "lambda * sum_U a_g f_g + mean_S(Q_g), Q_g = N a_g (y_g - lambda f_g), variance (1-n/N) s_Q^2/n; eligibility weights treated as known full-frame design metadata (operationally unavailable assumption disclosed)"
+  },
+  "intervals": {
+    "primary": "approximate nominal 95%: estimate +/- t_{df, 0.975} sqrt(V_hat); SRS df=n-1; stratified df=Satterthwaite (sum v_h)^2 / sum(v_h^2/(n_h-1)) omitting zero-variance and census components",
+    "domain": {"global": [0, 1], "pair": [-1, 1]},
+    "domain_rule": "record raw endpoints and the intersection with the domain; empty intersection flagged empty_domain_interval with domain width 0; point estimates never clipped",
+    "census": "n=N returns exact mean, zero design variance and point interval; run once (R=1)",
+    "zero_sample_variance": "noncensus s^2=0 keeps degenerate interval and sets flag zero_sample_variance",
+    "conservative_diagnostic": "Serfling bounded-residual interval for SRS global and pair targets: radius (b-a) sqrt((1-(n-1)/N) log(2/alpha) / (2n)), alpha=0.05; a=-lambda,b=1 (global), a=-(1+lambda), b=1+lambda (pair); radius 0 at census; secondary diagnostic only"
+  },
+  "replay": {
+    "repetitions": 2000,
+    "rng": "numpy PCG64 seeded by SeedSequence(entropy=20261012, spawn_key=(design_code, budget, repetition)); design codes SRS=1, STRAT=2",
+    "master_seed": 20261012,
+    "pairing": "within a repetition every estimator, target and sensitivity uses the same sampled source IDs",
+    "sample_id_hashing": "SHA-256 over ordered sampled source indices per repetition, aggregated per design/budget",
+    "census_runs": 1,
+    "access_boundary": "estimators receive only RevealedSample objects created by the review gateway for exactly the sampled IDs plus fixed full-population predictions; evaluator alone owns full reference labels"
+  },
+  "metrics": {
+    "replay": ["bias", "MSE", "RMSE", "MAE", "coverage", "Wilson 95% MC interval", "mean raw width", "mean domain width", "zero_sample_variance frequency", "out-of-domain estimate frequency", "out-of-domain endpoint frequency", "empty_domain_interval frequency", "MCSEs"],
+    "mcse": "bias sd(e)/sqrt(R); MSE sd(e^2)/sqrt(R); RMSE MSE_MCSE/(2 RMSE); width sd(w)/sqrt(R); coverage sqrt(p(1-p)/R) and Wilson",
+    "exact_design_check": "empirical Var(estimate) and mean V_hat compared with exact (1-n/N) S_R^2/n (evaluator only; never used for selection)",
+    "predictive": ["log loss (eps 1e-8)", "Brier", "average precision (sklearn)", "prevalence", "ECE 10 equal-width bins", "calibration intercept (slope fixed 1) and slope", "2,000 whole-source bootstrap draws (seed key (7,0,0))"]
+  },
+  "primary_comparisons": {
+    "design": "SRS",
+    "budgets": [64, 128],
+    "contrast": "d_r = e_human,r^2 - e_shrinkage,r^2; positive mean favours assistance",
+    "interval": "two-sided 97.5% Monte Carlo t interval: mean(d) +/- t_{R-1, 0.9875} sd(d)/sqrt(R) (Bonferroni over the two comparisons)",
+    "distinct_from": "nominal 95% review-sampling intervals"
+  },
+  "relative_reductions": {"status": "secondary", "bootstrap_resamples": 5000, "rng_spawn_key": "(8, budget, design_code)"},
+  "claim_rules": {
+    "coverage_adequacy": "empirical coverage >= 0.93 AND Wilson 95% lower bound >= 0.93 for the fixed-shrinkage SRS interval at that budget (human-only coverage always reported alongside)",
+    "undercoverage_evidence": "if Wilson upper bound < 0.95 explicitly report evidence of undercoverage",
+    "precision_improvement_claim": "only if the 97.5% comparison lower bound > 0 AND the coverage adequacy rule passes at that budget AND no leakage/arithmetic failure; lambda_global=0 means identical estimators and no claim",
+    "practical_target": "RMSE <= 0.03 AND coverage adequacy rule; report first passing budget on the evaluated grid per method/design; no interpolation",
+    "census": "arithmetic endpoint only, not an efficiency or coverage result",
+    "prohibited": ["actual annotation savings", "new human judgments", "universal factuality", "current-model superiority", "production impact"]
+  },
+  "sensitivities": {
+    "mandatory": ["constant score F=c (fit-set overall prior) with lambda=1", "inverted score 1-F with lambda=1", "non-implicit labels with fixed scores", "task-stratified versus SRS", "small-budget flags", "paired covariance decomposition", "synthetic invalid estimators (response-iid variance; convenience top-risk sample)"],
+    "polished": ["good-only weighted target", "generator-ID ablation of selected family", "raw versus sigmoid and support-gated isotonic calibration", "duplicate-policy sensitivity", "development task-shift residual diagnostic", "conservative Serfling interval"],
+    "multiplicity": "all sensitivities secondary/exploratory; only the two primary comparisons form the 97.5% family"
+  },
+  "reproduction_tolerances": {
+    "exact": ["input hashes", "split membership hash", "sample-ID hashes", "selected configuration", "lambda values", "replay tables at stated rounding when probabilities match exactly"],
+    "model_probabilities": {"atol": 1e-8, "rtol": 1e-6},
+    "material_divergence": "any change in selection, tie outcome, lambda or split membership"
+  },
+  "resource_limits": {"core_extra_rss_target_gib": 4, "core_extra_rss_cap_gib": 8, "model_selection_cpu_hours_target": 2, "replay_minutes_target": 30, "fallback": "pretest vocabulary cap reduction 32k/16k -> 16k/8k with same search budget, then engineered-feature logistic or cell prior"}
+}
