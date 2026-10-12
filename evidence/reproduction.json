@@ -1,0 +1,252 @@
+{
+ "stage": "A10 clean reproduction",
+ "run_utc": "2026-10-12T20:23:39+00:00",
+ "source_commit": "bd11c5ba9f9e3ca15a03320d56adc323c211067e",
+ "procedure": "git clone of the committed repository into a separate directory; uv sync --frozen into a new .venv; frozen inputs reused (pinned raw files; HHEM score files); every other stage recomputed",
+ "lock_reproduction": "all locked artifacts reproduced (byte-identical or semantically identical)",
+ "locked_artifact_comparison": {
+  "configs/challenger_method.json": "byte-identical",
+  "configs/feature_contract.json": "byte-identical",
+  "configs/model_grid.json": "byte-identical",
+  "configs/protocol.json": "byte-identical",
+  "configs/selected_method.json": "identical except volatile fields",
+  "docs/analysis_plan.md": "byte-identical",
+  "manifests/challenger_manifest.json": "identical except volatile fields",
+  "manifests/data_manifest.json": "identical except volatile fields",
+  "manifests/split_manifest.json": "identical except volatile fields",
+  "pyproject.toml": "byte-identical",
+  "reports/report_skeleton.md": "byte-identical",
+  "requirements/hhem.lock.txt": "byte-identical",
+  "scripts/acquire.py": "byte-identical",
+  "scripts/challenger_develop.py": "byte-identical",
+  "scripts/develop.py": "byte-identical",
+  "scripts/evaluate.py": "byte-identical",
+  "scripts/hhem_challenger.py": "byte-identical",
+  "scripts/replay_test.py": "byte-identical",
+  "scripts/split.py": "byte-identical",
+  "scripts/validate.py": "byte-identical",
+  "sql/01_grain.sql": "byte-identical",
+  "sql/02_membership.sql": "byte-identical",
+  "sql/03_annotation_join.sql": "byte-identical",
+  "sql/04_task_model_counts.sql": "byte-identical",
+  "sql/05_missingness.sql": "byte-identical",
+  "sql/06_split_separation.sql": "byte-identical",
+  "sql/07_feature_allowlist.sql": "byte-identical",
+  "sql/08_label_aggregation.sql": "byte-identical",
+  "sql/09_label_reconciliation.sql": "byte-identical",
+  "src/auditbudget/__init__.py": "byte-identical",
+  "src/auditbudget/calibration.py": "byte-identical",
+  "src/auditbudget/coefficients.py": "byte-identical",
+  "src/auditbudget/content.py": "byte-identical",
+  "src/auditbudget/data.py": "byte-identical",
+  "src/auditbudget/db.py": "byte-identical",
+  "src/auditbudget/estimators.py": "byte-identical",
+  "src/auditbudget/evaluation.py": "byte-identical",
+  "src/auditbudget/features.py": "byte-identical",
+  "src/auditbudget/labels.py": "byte-identical",
+  "src/auditbudget/metrics.py": "byte-identical",
+  "src/auditbudget/models.py": "byte-identical",
+  "src/auditbudget/population.py": "byte-identical",
+  "src/auditbudget/prediction.py": "byte-identical",
+  "src/auditbudget/reference.py": "byte-identical",
+  "src/auditbudget/replay.py": "byte-identical",
+  "src/auditbudget/replay_analysis.py": "byte-identical",
+  "src/auditbudget/review.py": "byte-identical",
+  "src/auditbudget/sampling.py": "byte-identical",
+  "src/auditbudget/splits.py": "byte-identical",
+  "src/auditbudget/utils.py": "byte-identical",
+  "src/auditbudget/validation.py": "byte-identical",
+  "uv.lock": "byte-identical",
+  "data/raw/response.jsonl": "byte-identical",
+  "data/raw/source_info.jsonl": "byte-identical",
+  "data/derived/partitions.parquet": "byte-identical",
+  "data/derived/features/input_view.parquet": "byte-identical",
+  "data/reference/response_targets.parquet": "byte-identical",
+  "artifacts/models/selected_base.joblib": "identical fitted parameters (fingerprint); pickle bytes differ (set ordering)",
+  "artifacts/models/calibration_sigmoid.joblib": "byte-identical",
+  "artifacts/models/calibration_isotonic.joblib": "byte-identical",
+  "artifacts/models/ablation_no_generator_base.joblib": "identical fitted parameters (fingerprint); pickle bytes differ (set ordering)",
+  "artifacts/models/ablation_no_generator_calibration_sigmoid.joblib": "byte-identical",
+  "artifacts/models/candidates/M01_overall_prior.joblib": "byte-identical",
+  "artifacts/models/candidates/M02_cell_prior.joblib": "byte-identical",
+  "artifacts/models/challenger_calibration_sigmoid.joblib": "byte-identical",
+  "artifacts/predictions/development_predictions.parquet": "byte-identical",
+  "hf_cache/hhem/model.safetensors": "byte-identical",
+  "hf_cache/flan-t5-base/config.json": "byte-identical",
+  "hf_cache/flan-t5-base/tokenizer.json": "byte-identical"
+ },
+ "tests_in_clone": "95 passed in 3.29s",
+ "comparisons": {
+  "input_hashes_exact": true,
+  "split_membership_exact": true,
+  "selection_and_lambdas_exact": true,
+  "challenger_lambdas_exact": true,
+  "test_probabilities_within_tolerance": true,
+  "test_probabilities_max_abs_diff": 0.0,
+  "sample_id_hashes_exact": true,
+  "tables": {
+   "replay_summary.csv": "byte-identical",
+   "primary_comparisons.csv": "byte-identical",
+   "relative_reductions.csv": "byte-identical",
+   "practical_target.csv": "byte-identical",
+   "test_classifier_metrics.csv": "byte-identical",
+   "sensitivity_summary.csv": "byte-identical",
+   "paired_generator_summary.csv": "byte-identical",
+   "slice_summary.csv": "byte-identical",
+   "model_selection.csv": "within tolerance (runtime/RSS columns excluded)",
+   "lambda_selection.csv": "byte-identical",
+   "split_counts.csv": "byte-identical",
+   "synthetic_mc_checks.csv": "byte-identical",
+   "invalid_control_demo.csv": "byte-identical",
+   "figure_1_benchmark.csv": "byte-identical",
+   "figure_2_prediction.csv": "byte-identical",
+   "figure_3_error_budget.csv": "byte-identical",
+   "figure_4_coverage.csv": "byte-identical",
+   "figure_5_width_design.csv": "byte-identical",
+   "figure_6_pair_failures.csv": "byte-identical"
+  },
+  "claim_ledger_displays_identical": true,
+  "runtime_claims_this_run_vs_original": {
+   "replay_seconds": [
+    "46.6",
+    "44.1"
+   ],
+   "dev_runtime": [
+    "52.7",
+    "50.8"
+   ]
+  }
+ },
+ "status": "PASS",
+ "stages": [
+  {
+   "cmd": "clone -q",
+   "returncode": 0,
+   "seconds": 0.2,
+   "tail": []
+  },
+  {
+   "cmd": "sync --frozen -q",
+   "returncode": 0,
+   "seconds": 0.4,
+   "tail": []
+  },
+  {
+   "cmd": "scripts/acquire.py --reuse-from --no-network",
+   "returncode": 0,
+   "seconds": 0.1,
+   "tail": [
+    "upstream: skipped (no network) None None None"
+   ]
+  },
+  {
+   "cmd": "scripts/validate.py",
+   "returncode": 0,
+   "seconds": 18.3,
+   "tail": [
+    "A1 PASS: 30/30 checks; runtime 3.74 s"
+   ]
+  },
+  {
+   "cmd": "scripts/split.py",
+   "returncode": 0,
+   "seconds": 3.0,
+   "tail": [
+    "A2 PASS: 14/14 checks"
+   ]
+  },
+  {
+   "cmd": "scripts/develop.py",
+   "returncode": 0,
+   "seconds": 78.8,
+   "tail": [
+    "total 54.0s"
+   ]
+  },
+  {
+   "cmd": "scripts/validate_estimators.py",
+   "returncode": 0,
+   "seconds": 8.9,
+   "tail": [
+    "convenience_top_risk_sample        64  0.300556                                NaN       NaN"
+   ]
+  },
+  {
+   "cmd": "scripts/dry_run_replay.py",
+   "returncode": 0,
+   "seconds": 5.8,
+   "tail": [
+    "[2 rows x 8 columns]"
+   ]
+  },
+  {
+   "cmd": "scripts/challenger_develop.py",
+   "returncode": 0,
+   "seconds": 1.1,
+   "tail": [
+    "lambdas {'global': 1.0, 'pair': 0.5}"
+   ]
+  },
+  {
+   "cmd": "scripts/freeze.py",
+   "returncode": 0,
+   "seconds": 4.2,
+   "tail": [
+    "lock written: 70 artifacts; tests: 95 passed in 3.44s"
+   ]
+  },
+  {
+   "cmd": "add -A",
+   "returncode": 0,
+   "seconds": 0.0,
+   "tail": []
+  },
+  {
+   "cmd": "-c user.name=repro -c user.email=repro@localhost commit -q -m reproduction-local lock",
+   "returncode": 0,
+   "seconds": 0.0,
+   "tail": []
+  },
+  {
+   "cmd": "scripts/evaluate.py",
+   "returncode": 0,
+   "seconds": 64.0,
+   "tail": [
+    "evaluate done in 62.8s"
+   ]
+  },
+  {
+   "cmd": "scripts/replay_test.py",
+   "returncode": 0,
+   "seconds": 61.3,
+   "tail": [
+    "replay done: 800080 records in 44.1s; total 60.1s"
+   ]
+  },
+  {
+   "cmd": "scripts/make_figures.py",
+   "returncode": 0,
+   "seconds": 1.9,
+   "tail": [
+    "wrote fig6"
+   ]
+  },
+  {
+   "cmd": "scripts/write_reports.py",
+   "returncode": 0,
+   "seconds": 0.7,
+   "tail": [
+    "reports written from 215 ledger claims (results commit 007fd61)"
+   ]
+  },
+  {
+   "cmd": "-m pytest -o addopts= -q -p no:cacheprovider",
+   "returncode": 0,
+   "seconds": 3.6,
+   "tail": [
+    "95 passed in 3.29s"
+   ]
+  }
+ ],
+ "total_minutes": 4.3
+}
