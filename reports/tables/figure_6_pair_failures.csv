@@ -1,0 +1,22 @@
+method,groups,rmse,rmse_mcse,coverage,coverage_wilson_lo,coverage_wilson_hi,panel,alternative,label,reference,mse_ratio,mse_ratio_lo,mse_ratio_hi
+pair_human_only,16.0,0.1318299100845526,0.0020090273389891,0.933,0.9211915043498484,0.9431483327045866,A_pair,,,,,,
+pair_fixed_shrinkage,16.0,0.1239109156862841,0.0019139436105592,0.9465,0.935754264314357,0.955533812463484,A_pair,,,,,,
+pair_human_only,32.0,0.0918845763254766,0.0014156002700658,0.9475,0.93683920970839,0.9564450329748888,A_pair,,,,,,
+pair_fixed_shrinkage,32.0,0.0867380821114434,0.0013731161298159,0.951,0.9406443633026172,0.9596264600496928,A_pair,,,,,,
+pair_human_only,64.0,0.0625109259354235,0.0009626373980255,0.955,0.9450093040187728,0.9632461829552866,A_pair,,,,,,
+pair_fixed_shrinkage,64.0,0.0588828825582088,0.0009298504594056,0.951,0.9406443633026172,0.9596264600496928,A_pair,,,,,,
+pair_human_only,128.0,0.0410217806594759,0.0006474429715203,0.9435,0.9325050206793212,0.9527945583822072,A_pair,,,,,,
+pair_fixed_shrinkage,128.0,0.0387682263339403,0.0006177819173609,0.9445,0.9335871935538153,0.9537085514131508,A_pair,,,,,,
+pair_human_only,256.0,0.0222461719730913,0.0003564118100601,0.951,0.9406443633026172,0.9596264600496928,A_pair,,,,,,
+pair_fixed_shrinkage,256.0,0.0208991123799654,0.0003338967932598,0.9555,0.9455562350551854,0.9636973348715931,A_pair,,,,,,
+,,,,,,,B_sensitivity_n64_SRS,weighted_good_fixed_shrinkage,Good-quality weighted target,weighted_good_human_only,0.3826177457718626,0.3567508875594802,0.4100360104471373
+,,,,,,,B_sensitivity_n64_SRS,nonimplicit_fixed_shrinkage,Non-implicit labels,nonimplicit_human_only,0.3832323184778284,0.3568671652381867,0.4108669177989542
+,,,,,,,B_sensitivity_n64_SRS,raw_score_selected_lambda,Raw (uncalibrated) scores,human_only,0.3834869331649196,0.3578404405507355,0.4109888629856746
+,,,,,,,B_sensitivity_n64_SRS,basic_assisted,Basic assisted (λ=1),human_only,0.3837807553430985,0.3585213994619778,0.4108677074872803
+,,,,,,,B_sensitivity_n64_SRS,fixed_shrinkage,Fixed shrinkage (primary),human_only,0.3837807553430985,0.3585213994619778,0.4108677074872803
+,,,,,,,B_sensitivity_n64_SRS,isotonic_selected_lambda,Isotonic calibration,human_only,0.3872119593006957,0.3614262430696605,0.4149454594979951
+,,,,,,,B_sensitivity_n64_SRS,ablation_no_generator_selected_lambda,No generator-ID features,human_only,0.4091195829490553,0.3801765840449657,0.4398588504960237
+,,,,,,,B_sensitivity_n64_SRS,hhem_challenger_selected_lambda,HHEM challenger (secondary),human_only,0.4197392611932586,0.3935142867609022,0.4468963619688615
+,,,,,,,B_sensitivity_n64_SRS,pair_fixed_shrinkage,Pair target (A − B),pair_human_only,0.8872913770000878,0.8630167171940888,0.911319005866471
+,,,,,,,B_sensitivity_n64_SRS,constant_score_lambda1,"Constant score, λ=1",human_only,1.0,0.9999999999999996,1.0000000000000004
+,,,,,,,B_sensitivity_n64_SRS,inverted_score_lambda1,"Inverted score 1−F, λ=1",human_only,2.8049721052730683,2.733477069940309,2.878561218044984

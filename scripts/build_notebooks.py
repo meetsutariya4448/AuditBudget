@@ -118,7 +118,7 @@ plt.tight_layout(); plt.show()
          code('''
 rv = pd.read_csv(TABLES / "test_residual_variance.csv").query("score == 'p_sigmoid' and target == 'global'")
 print(rv[["lambda", "residual_variance", "ratio_to_lambda0"]].round(5).to_string(index=False))
-ratio = rv.query("lambda == frozen_lambda").ratio_to_lambda0.iloc[0]
+ratio = rv[rv["lambda"] == rv["frozen_lambda"]].ratio_to_lambda0.iloc[0]
 print(f"\\nExact SRS variance ratio (assisted ÷ human-only) = {ratio:.3f} at every non-census budget: the factor (1 − n/N)/n cancels.")
 '''),
          md("## 5 · What changes the decision: sensitivities and failure controls"),

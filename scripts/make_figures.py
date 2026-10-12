@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import matplotlib  # noqa: E402
+import matplotlib.ticker  # noqa: E402
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -61,10 +62,10 @@ def fig1():
     for i, p in enumerate(parts):
         a.text(left[i] + 15, i, f"{int(left[i]):,} sources · {int(left[i]) * 6:,} responses", va="center", fontsize=8.5, color=INK)
     a.invert_yaxis()
-    a.set_xlim(0, 2600)
+    a.set_xlim(0, 2900)
     a.set_title("A · Content-aware partitions (six responses per source)")
     a.set_xlabel("Sources")
-    a.legend(ncol=3, loc="lower right", fontsize=8.5)
+    a.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.16), fontsize=8.5)
     a.grid(axis="y", visible=False)
     mat = np.array([[test[(test.task_type == t) & (test.model == g)].rate.iloc[0] for g in gens] for t in tasks])
     im = b.imshow(mat, cmap="Blues", vmin=0, vmax=1, aspect="auto")
@@ -76,7 +77,7 @@ def fig1():
     b.set_yticks(range(3))
     b.set_yticklabels(tasks)
     b.grid(False)
-    b.set_title("B · Official test population: share of responses with any annotated span")
+    b.set_title("B · Test population: share of responses with any span")
     fig.colorbar(im, ax=b, fraction=0.03, pad=0.02).set_label("Span-positive share")
     fig.text(0.01, 0.005, "Official test = 450 sources × 6 generators = 2,700 responses, all quality categories. Content audit: 1 exact duplicate pair (train, kept atomic); "
              "0 development sources purged for links to test.", fontsize=7.8, color=INK2)
@@ -117,8 +118,8 @@ def fig2():
     b.set_yticklabels(o.label, fontsize=8.5)
     b.invert_yaxis()
     b.set_xlim(o.log_loss_lo.min() - 0.02, o.log_loss_hi.max() + 0.21)
-    b.set_xlabel("Test log loss (lower is better) with 95% whole-source bootstrap interval")
-    b.set_title("B · Probability quality on the official test population")
+    b.set_xlabel("Log loss, lower is better")
+    b.set_title("B · Test log loss (95% whole-source bootstrap)")
     b.grid(axis="y", visible=False)
     fig.text(0.01, 0.005, f"Prevalence {o.prevalence.iloc[0]:.3f}. Calibration map and model fixed before the test labels were read; no test-time recalibration.",
              fontsize=7.8, color=INK2)
@@ -135,6 +136,8 @@ def fig3():
     d = s[(s.target == "global") & s.method.isin(["human_only", "fixed_shrinkage"]) & s.groups.isin(BUDGETS)]
     d[["design", "method", "groups", "labels_revealed_per_review", "R", "bias", "bias_mcse", "rmse", "rmse_mcse"]].to_csv(TABLES / "figure_3_error_budget.csv", index=False)
     fig, axes = plt.subplots(2, 2, figsize=(10.5, 6.0), sharex=True, gridspec_kw={"height_ratios": [2.2, 1]})
+    axes[0, 1].sharey(axes[0, 0])
+    axes[1, 1].sharey(axes[1, 0])
     for j, design in enumerate(["SRS", "STRAT"]):
         ax, bx = axes[0, j], axes[1, j]
         for meth in ["human_only", "fixed_shrinkage"]:
@@ -143,10 +146,10 @@ def fig3():
             ax.errorbar(g.groups, g.rmse, yerr=2 * g.rmse_mcse, color=col, marker=mk, ls=ls, lw=1.8, ms=6, mec=SURF, capsize=0, label=lab)
             bx.errorbar(g.groups, g.bias, yerr=2 * g.bias_mcse, color=col, marker=mk, ls="none", ms=5, mec=SURF, capsize=0)
             last = g.iloc[-1]
-            ax.annotate(f"{last.rmse:.3f}", (last.groups, last.rmse), xytext=(6, 0), textcoords="offset points", fontsize=8, color=INK, va="center")
+            ax.annotate(f"{last.rmse:.4f}", (last.groups, last.rmse), xytext=(6, 5 if meth == "human_only" else -6), textcoords="offset points", fontsize=8, color=INK, va="center")
         ax.axhline(0.03, color=MUTED, ls=":", lw=1)
         ax.text(16, 0.031, "practical target RMSE 0.03", fontsize=7.5, color=INK2)
-        ax.set_title(f"{'A' if j == 0 else 'B'} · {'Simple random sample' if design == 'SRS' else 'Task-stratified sample'} of sources: RMSE")
+        ax.set_title(f"{'A' if j == 0 else 'B'} · {'Simple random sample' if design == 'SRS' else 'Task-stratified sample'}: RMSE (same y-axis)")
         ax.set_ylabel("RMSE of the rate estimate")
         bx.axhline(0, color=INK2, lw=1)
         bx.set_ylabel("Bias ± 2 MCSE")
@@ -181,10 +184,10 @@ def fig4():
                                 fontsize=7, color=INK2, ha="center")
         budget_axis(ax)
         ax.set_title(f"{'A' if design == 'SRS' else 'B'} · {'SRS' if design == 'SRS' else 'Task-stratified'}: nominal 95% interval coverage")
-        ax.text(17, 0.952, "nominal 0.95", fontsize=7.5, color=INK2)
-        ax.text(17, 0.925, "adequacy floor 0.93 (coverage and Wilson lower bound)", fontsize=7.5, color=INK2)
+        ax.text(15.2, 0.9512, "nominal 0.95", fontsize=7.5, color=INK2, ha="left")
+        ax.text(300, 0.9265, "adequacy floor 0.93", fontsize=7.5, color=INK2, ha="right")
     axes[0].set_ylabel("Empirical coverage (95% Wilson MC interval)")
-    lo = min(0.86, float(d.coverage_wilson_lo.min()) - 0.01)
+    lo = float(d.coverage_wilson_lo.min()) - 0.012
     axes[0].set_ylim(lo, 0.985)
     axes[0].legend(fontsize=8.5, loc="lower right")
     fig.text(0.01, 0.005, "Approximate t intervals (SRS df n−1; stratified Satterthwaite df). Coverage is measured over 2,000 replay draws of this fixed benchmark, "
@@ -209,10 +212,13 @@ def fig5():
             a.plot(g.groups, g.mean_raw_width, color=col, marker=mk, ls=ls, lw=1.6, ms=5.5, mec=SURF, label=f"{lab} · {'SRS' if design == 'SRS' else 'stratified'}")
     budget_axis(a)
     a.set_yscale("log")
+    a.set_yticks([0.03, 0.05, 0.1, 0.2, 0.3])
+    a.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%.2f"))
+    a.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     a.set_ylabel("Mean 95% interval width (log scale)")
     a.set_title("A · Interval width by method and design")
     a.legend(fontsize=7.8)
-    for k, (design, col) in enumerate((("SRS", BLUE), ("STRAT", ORANGE))):
+    for k, (design, col) in enumerate((("SRS", INK2), ("STRAT", AQUA))):
         g = ratio[ratio.design == design].sort_values("groups")
         x = np.arange(len(g)) + (k - 0.5) * 0.36
         b.bar(x, g.exact_variance_ratio, width=0.34, color=col, edgecolor=SURF, linewidth=2, label="SRS" if design == "SRS" else "Task-stratified")
@@ -223,11 +229,11 @@ def fig5():
     b.set_xticklabels([str(n) for n in BUDGETS])
     b.set_xlabel("Source groups reviewed")
     b.set_ylabel("Exact design variance: assisted ÷ human-only")
-    b.set_title("B · Exact variance ratio (fixed scores; SRS ratio is budget-invariant)")
-    b.legend(fontsize=8.5)
+    b.set_title("B · Exact variance ratio, assisted ÷ human-only")
+    b.legend(fontsize=8.5, ncol=2, loc="upper left")
     b.grid(axis="x", visible=False)
-    b.set_ylim(0, 1.12)
-    fig.text(0.01, 0.005, "Exact ratios use the full fixed population inside the evaluator only; they never selected scores or coefficients.", fontsize=7.8, color=INK2)
+    b.set_ylim(0, 1.25)
+    fig.text(0.01, 0.005, "SRS ratio is identical at every budget because (1 − n/N)/n cancels. Exact ratios use the full fixed population inside the evaluator only; they never selected scores or coefficients.", fontsize=7.8, color=INK2)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "05_width_precision_design")
 
@@ -258,7 +264,7 @@ def fig6():
     budget_axis(a)
     a.set_ylim(bottom=0)
     a.set_ylabel("RMSE of the paired difference")
-    a.set_title("A · gpt-4-0613 minus llama-2-7b-chat (SRS; labels = coverage)")
+    a.set_title("A · Pair: gpt-4 − llama-2-7b (SRS; labels = coverage)")
     a.legend(fontsize=8.5)
     y = np.arange(len(r))
     worse = r.mse_ratio > 1
@@ -269,10 +275,13 @@ def fig6():
         b.text(rr.mse_ratio_hi * 1.04, yi, f"{rr.mse_ratio:.2f}", va="center", fontsize=8, color=INK)
     b.axvline(1, color=INK2, lw=1)
     b.set_xscale("log")
+    b.set_xticks([0.3, 0.5, 1, 2, 3])
+    b.xaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
+    b.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     b.set_yticks(y)
     b.set_yticklabels(r.label, fontsize=8.3)
     b.invert_yaxis()
-    b.set_xlabel("MSE ÷ human-only MSE at 64 groups, SRS (log scale; 95% paired bootstrap)")
+    b.set_xlabel("MSE ÷ human-only MSE, 64 groups, SRS (log; 95% bootstrap)")
     b.set_title("B · Sensitivities and failure controls")
     b.grid(axis="y", visible=False)
     fig.text(0.01, 0.005, "Ratios < 1 favour the alternative over human-only sampling of the same target. Squares mark variance inflation (ratio > 1). "
