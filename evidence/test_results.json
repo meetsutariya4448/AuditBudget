@@ -1,0 +1,20 @@
+{
+ "run_utc": "2026-10-12T20:24:39+00:00",
+ "git_head_before_commit": "6d86b928fb1b3acec44bc330c5482ceebf782a7a",
+ "command": "pytest -o addopts= -q",
+ "summary": "95 passed in 3.60s",
+ "returncode": 0,
+ "test_functions_per_file": {
+  "test_data.py": 8,
+  "test_estimators.py": 13,
+  "test_features.py": 5,
+  "test_labels.py": 3,
+  "test_models.py": 14,
+  "test_replay.py": 4,
+  "test_reports.py": 5,
+  "test_review_boundary.py": 7,
+  "test_sampling.py": 7,
+  "test_splits.py": 9
+ },
+ "note": "parametrized cases expand the collected count beyond the number of test functions"
+}

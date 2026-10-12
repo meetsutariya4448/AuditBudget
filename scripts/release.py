@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from auditbudget.utils import environment_record  # noqa: E402
 
-PATTERNS = {"local path": re.compile("/" + "Users/|/" + "private/(var|tmp)|/home/"), "user name": re.compile("meet" + "sutariya", re.I),
+PATTERNS = {"local path": re.compile("/" + "Users/|/" + "private/(var|tmp)|/" + "home/"), "user name": re.compile("meet" + "sutariya", re.I),
             "aws key": re.compile(r"AKIA[0-9A-Z]{16}"), "private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
             "secret assignment": re.compile(r"(?i)(secret|password|api_key|token)\s*[:=]\s*['\"][^'\"]{8,}")}
 ROW_COLUMNS = {"response_id", "source_id", "response_text", "context_text", "question_text", "text", "span_text", "meta"}

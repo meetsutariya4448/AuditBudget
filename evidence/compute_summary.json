@@ -1,0 +1,50 @@
+{
+ "environment": {
+  "python": "3.12.15",
+  "implementation": "CPython",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "Apple M1 Pro",
+  "physical_memory_bytes": 34359738368,
+  "logical_cpus": 10,
+  "packages": {
+   "numpy": "2.5.4",
+   "scipy": "1.18.1",
+   "pandas": "3.0.6",
+   "pyarrow": "26.0.0",
+   "scikit-learn": "1.9.1",
+   "duckdb": "1.5.6",
+   "matplotlib": "3.11.2",
+   "psutil": "7.2.2",
+   "joblib": "1.6.0",
+   "pytest": "9.1.1"
+  },
+  "blas": "Apple Accelerate (numpy build config)"
+ },
+ "paid_services_usd": 0,
+ "cloud_resources": "none",
+ "development_grid_seconds": 52.7,
+ "development_peak_process_rss_mib": 836.4,
+ "max_candidate_peak_extra_rss_mib": 141.4,
+ "estimator_validation_seconds": 11.9,
+ "test_evaluation_seconds": 63.3,
+ "replay_seconds": 46.6,
+ "replay_records": 800080,
+ "replay_peak_extra_rss_mib": 975.9,
+ "hhem_preflight": {
+  "cold_start_seconds": 5.24,
+  "warm_seconds": {
+   "mean": 0.29477812251920116,
+   "p50": 0.18480506249761675,
+   "p90": 0.6396405422026874,
+   "max": 1.165456249989802
+  },
+  "additional_rss_gib": 3.139,
+  "peak_rss_gib": 3.227,
+  "projected_all_17790_hours": 1.126
+ },
+ "hhem_scored_responses": 7986,
+ "hhem_weights_bytes": 438535352,
+ "clean_reproduction_minutes": 4.3,
+ "tests": "95 passed in 3.60s"
+}
