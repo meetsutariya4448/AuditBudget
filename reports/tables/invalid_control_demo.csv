@@ -1,0 +1,7 @@
+demo,status,valid_method,n_groups,labels,R,bias,mean_estimated_variance,exact_design_variance,variance_ratio_estimated_to_exact,coverage,mechanism
+response_iid_variance,INVALID negative control (synthetic only),False,16,96,2000,-0.0020694444444444016,0.002085849049707602,0.013241122934367178,0.15752810845776571,0.6035,six identical labels per source treated as independent observations; variance about six times too small
+source_level_srs_reference,valid comparator,True,16,96,2000,-0.0020694444444444016,0.013210377314814814,0.013241122934367178,0.9976780202325163,0.921,source is the sampling unit; FPC with n-1/N-1 divisors
+convenience_top_risk_sample,INVALID negative control (synthetic only),False,16,96,1,0.4255555555555556,,,,,deterministic review of highest-scored sources with an unweighted mean; unsampled sources have zero inclusion probability
+response_iid_variance,INVALID negative control (synthetic only),False,64,384,2000,0.00104774305555555,0.0004850122006568212,0.002944166735406527,0.1647366621000326,0.5345,six identical labels per source treated as independent observations; variance about six times too small
+source_level_srs_reference,valid comparator,True,64,384,2000,0.00104774305555555,0.002948566235739087,0.002944166735406527,1.0014943108621028,0.9525,source is the sampling unit; FPC with n-1/N-1 divisors
+convenience_top_risk_sample,INVALID negative control (synthetic only),False,64,384,1,0.3005555555555556,,,,,deterministic review of highest-scored sources with an unweighted mean; unsampled sources have zero inclusion probability

@@ -1,0 +1,10 @@
+# Optional A6 challenger environment (separate from the core environment)
+torch
+transformers
+safetensors
+tokenizers
+sentencepiece
+numpy
+pandas
+pyarrow
+psutil

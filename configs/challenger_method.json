@@ -1,0 +1,17 @@
+{
+  "challenger": "HHEM-2.1-Open (vectara/hallucination_evaluation_model @ de9a5e6)",
+  "status": "secondary challenger; cannot replace the primary",
+  "score_transform": "violation_score = 1 - P(consistent); sigmoid on logit(violation_score) fitted on calibration sources",
+  "calibration": {
+    "method": "sigmoid",
+    "a_slope": 0.8441420628746927,
+    "b_intercept": 0.6766146071109163,
+    "constant_fallback": false,
+    "n": 2262,
+    "n_pos": 1016
+  },
+  "lambda_global": 1.0,
+  "lambda_pair": 0.5,
+  "calibration_artifact": "artifacts/models/challenger_calibration_sigmoid.joblib",
+  "development_scores_sha256": "f7cff13be9375e257a2f728bb450dd0740dc7466b7f837b9007465bff34ed113"
+}

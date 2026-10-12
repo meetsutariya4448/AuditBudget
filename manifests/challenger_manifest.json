@@ -1,0 +1,96 @@
+{
+  "pins": {
+    "hhem_repo": "vectara/hallucination_evaluation_model",
+    "hhem_revision": "de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8",
+    "hhem_weights_sha256": "634de18a38cf1e991c1acd0f7a9e0d30f7ea187fba42bb4798f862d3edd31e72",
+    "hhem_modeling_code_sha256": "f1fcfd46e85eef7b941efdcc854ad33e914d328126e28206ca965154e64da262",
+    "hhem_config_code_sha256": "ec57fe344e3104d0d4a99b13d893529aac1e2bd69e83c2814235baf37cdcacc7",
+    "foundation_repo": "google/flan-t5-base",
+    "foundation_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+    "foundation_config_sha256": "7c1853dbfa0e4aac093eb109a358b6ab25fe86b7c15185a91322f0ed26f0f940",
+    "tokenizer_json_sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a",
+    "license": "Apache-2.0 (HHEM card and flan-t5-base card at the pinned revisions)"
+  },
+  "pin_verification": {
+    "hhem_weights_sha256": "634de18a38cf1e991c1acd0f7a9e0d30f7ea187fba42bb4798f862d3edd31e72",
+    "hhem_modeling_code_sha256": "f1fcfd46e85eef7b941efdcc854ad33e914d328126e28206ca965154e64da262",
+    "hhem_config_code_sha256": "ec57fe344e3104d0d4a99b13d893529aac1e2bd69e83c2814235baf37cdcacc7",
+    "foundation_config_sha256": "7c1853dbfa0e4aac093eb109a358b6ab25fe86b7c15185a91322f0ed26f0f940",
+    "tokenizer_json_sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+  },
+  "implementation": "local reimplementation of inspected custom code; trust_remote_code not used",
+  "environment": {
+    "python": "3.12.15",
+    "torch": "2.11.0",
+    "transformers": "5.19.0",
+    "threads": 8,
+    "device": "cpu",
+    "dtype": "float32",
+    "batch_size": 1
+  },
+  "environment_lock": "requirements/hhem.lock.txt",
+  "requirements_lock_sha256": "fbc319072aff2e61d0bf9dfdd3a34ec932d085b7245822348a5085c1099c7b89",
+  "preflight": {
+    "cold_start_seconds": 5.24,
+    "warm_seconds": {
+      "mean": 0.29477812251920116,
+      "p50": 0.18480506249761675,
+      "p90": 0.6396405422026874,
+      "max": 1.165456249989802
+    },
+    "projected_all_17790_hours": 1.126,
+    "additional_rss_gib": 3.139,
+    "peak_rss_gib": 3.227,
+    "repeatability_max_abs_diff": 0.0,
+    "synthetic_direction_ok": true,
+    "preflight_truncated": 0,
+    "all_corpus_token_counts": {
+      "n": 17790,
+      "mean": 859.3808881394042,
+      "p90": 1353.0,
+      "max_after_cap": 2880,
+      "at_cap_count": 0,
+      "tokenization_seconds": 19.0
+    },
+    "gate_pass": true
+  },
+  "development_scoring": {
+    "partitions": [
+      "tune",
+      "calibration"
+    ],
+    "rows": 5286,
+    "pins": {
+      "hhem_repo": "vectara/hallucination_evaluation_model",
+      "hhem_revision": "de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8",
+      "hhem_weights_sha256": "634de18a38cf1e991c1acd0f7a9e0d30f7ea187fba42bb4798f862d3edd31e72",
+      "hhem_modeling_code_sha256": "f1fcfd46e85eef7b941efdcc854ad33e914d328126e28206ca965154e64da262",
+      "hhem_config_code_sha256": "ec57fe344e3104d0d4a99b13d893529aac1e2bd69e83c2814235baf37cdcacc7",
+      "foundation_repo": "google/flan-t5-base",
+      "foundation_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "foundation_config_sha256": "7c1853dbfa0e4aac093eb109a358b6ab25fe86b7c15185a91322f0ed26f0f940",
+      "tokenizer_json_sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a",
+      "license": "Apache-2.0 (HHEM card and flan-t5-base card at the pinned revisions)"
+    },
+    "finished_utc": "2026-10-12T19:34:53+00:00",
+    "scores_sha256": "f7cff13be9375e257a2f728bb450dd0740dc7466b7f837b9007465bff34ed113",
+    "wall_minutes_this_run": 19.25
+  },
+  "method": {
+    "challenger": "HHEM-2.1-Open (vectara/hallucination_evaluation_model @ de9a5e6)",
+    "status": "secondary challenger; cannot replace the primary",
+    "score_transform": "violation_score = 1 - P(consistent); sigmoid on logit(violation_score) fitted on calibration sources",
+    "calibration": {
+      "method": "sigmoid",
+      "a_slope": 0.8441420628746927,
+      "b_intercept": 0.6766146071109163,
+      "constant_fallback": false,
+      "n": 2262,
+      "n_pos": 1016
+    },
+    "lambda_global": 1.0,
+    "lambda_pair": 0.5,
+    "calibration_artifact": "artifacts/models/challenger_calibration_sigmoid.joblib",
+    "development_scores_sha256": "f7cff13be9375e257a2f728bb450dd0740dc7466b7f837b9007465bff34ed113"
+  }
+}

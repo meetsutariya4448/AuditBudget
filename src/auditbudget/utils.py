@@ -68,6 +68,8 @@ def write_json(path: Path, obj: Any) -> None:
 def _json_default(o: Any) -> Any:
     import numpy as np
 
+    if isinstance(o, np.bool_):
+        return bool(o)
     if isinstance(o, (np.integer,)):
         return int(o)
     if isinstance(o, (np.floating,)):

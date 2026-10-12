@@ -1,0 +1,937 @@
+{
+  "stage": "A5",
+  "run_utc": "2026-10-12T19:16:51+00:00",
+  "scope": "synthetic populations only",
+  "exhaustive": {
+    "srs": [
+      {
+        "N": 8,
+        "n": 2,
+        "lambda": 0.0,
+        "samples": 28,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.034970238095238096,
+        "formula_variance": 0.034970238095238096,
+        "mean_estimated_variance": 0.0349702380952381,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 2,
+        "lambda": 0.25,
+        "samples": 28,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.02066862665726211,
+        "formula_variance": 0.02066862665726211,
+        "mean_estimated_variance": 0.02066862665726211,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 2,
+        "lambda": 0.5,
+        "samples": 28,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.010573799541107685,
+        "formula_variance": 0.010573799541107685,
+        "mean_estimated_variance": 0.010573799541107685,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 2,
+        "lambda": 0.75,
+        "samples": 28,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.004685756746774823,
+        "formula_variance": 0.0046857567467748235,
+        "mean_estimated_variance": 0.0046857567467748235,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 2,
+        "lambda": 1.0,
+        "samples": 28,
+        "theta": 0.20833333333333331,
+        "design_bias": -2.7755575615628914e-17,
+        "enumerated_variance": 0.003004498274263527,
+        "formula_variance": 0.0030044982742635264,
+        "mean_estimated_variance": 0.0030044982742635264,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 3,
+        "lambda": 0.0,
+        "samples": 56,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.019427910052910054,
+        "formula_variance": 0.019427910052910054,
+        "mean_estimated_variance": 0.019427910052910054,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 3,
+        "lambda": 0.25,
+        "samples": 56,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.011482570365145616,
+        "formula_variance": 0.011482570365145618,
+        "mean_estimated_variance": 0.011482570365145616,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 3,
+        "lambda": 0.5,
+        "samples": 56,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.005874333078393157,
+        "formula_variance": 0.005874333078393159,
+        "mean_estimated_variance": 0.005874333078393157,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 3,
+        "lambda": 0.75,
+        "samples": 56,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.002603198192652679,
+        "formula_variance": 0.0026031981926526795,
+        "mean_estimated_variance": 0.0026031981926526795,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 3,
+        "lambda": 1.0,
+        "samples": 56,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0016691657079241813,
+        "formula_variance": 0.0016691657079241813,
+        "mean_estimated_variance": 0.0016691657079241813,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 4,
+        "lambda": 0.0,
+        "samples": 70,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.011656746031746035,
+        "formula_variance": 0.011656746031746032,
+        "mean_estimated_variance": 0.011656746031746034,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 4,
+        "lambda": 0.25,
+        "samples": 70,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.00688954221908737,
+        "formula_variance": 0.00688954221908737,
+        "mean_estimated_variance": 0.00688954221908737,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 4,
+        "lambda": 0.5,
+        "samples": 70,
+        "theta": 0.20833333333333331,
+        "design_bias": 5.551115123125783e-17,
+        "enumerated_variance": 0.0035245998470358956,
+        "formula_variance": 0.003524599847035895,
+        "mean_estimated_variance": 0.0035245998470358948,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 4,
+        "lambda": 0.75,
+        "samples": 70,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.001561918915591608,
+        "formula_variance": 0.0015619189155916078,
+        "mean_estimated_variance": 0.0015619189155916078,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 4,
+        "lambda": 1.0,
+        "samples": 70,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.0010014994247545088,
+        "formula_variance": 0.0010014994247545088,
+        "mean_estimated_variance": 0.0010014994247545088,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 5,
+        "lambda": 0.0,
+        "samples": 56,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.006994047619047618,
+        "formula_variance": 0.006994047619047619,
+        "mean_estimated_variance": 0.00699404761904762,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 5,
+        "lambda": 0.25,
+        "samples": 56,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.0041337253314524215,
+        "formula_variance": 0.0041337253314524215,
+        "mean_estimated_variance": 0.0041337253314524215,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 5,
+        "lambda": 0.5,
+        "samples": 56,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0021147599082215374,
+        "formula_variance": 0.002114759908221537,
+        "mean_estimated_variance": 0.0021147599082215365,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 5,
+        "lambda": 0.75,
+        "samples": 56,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.0009371513493549646,
+        "formula_variance": 0.0009371513493549647,
+        "mean_estimated_variance": 0.0009371513493549648,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 5,
+        "lambda": 1.0,
+        "samples": 56,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.0006008996548527055,
+        "formula_variance": 0.0006008996548527053,
+        "mean_estimated_variance": 0.0006008996548527053,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 6,
+        "lambda": 0.0,
+        "samples": 28,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.00388558201058201,
+        "formula_variance": 0.003885582010582011,
+        "mean_estimated_variance": 0.0038855820105820117,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 6,
+        "lambda": 0.25,
+        "samples": 28,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0022965140730291235,
+        "formula_variance": 0.0022965140730291235,
+        "mean_estimated_variance": 0.002296514073029123,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 6,
+        "lambda": 0.5,
+        "samples": 28,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.001174866615678632,
+        "formula_variance": 0.0011748666156786317,
+        "mean_estimated_variance": 0.0011748666156786312,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 6,
+        "lambda": 0.75,
+        "samples": 28,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0005206396385305361,
+        "formula_variance": 0.0005206396385305359,
+        "mean_estimated_variance": 0.0005206396385305359,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 6,
+        "lambda": 1.0,
+        "samples": 28,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.0003338331415848363,
+        "formula_variance": 0.00033383314158483626,
+        "mean_estimated_variance": 0.0003338331415848363,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 7,
+        "lambda": 0.0,
+        "samples": 8,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0016652494331065755,
+        "formula_variance": 0.001665249433106576,
+        "mean_estimated_variance": 0.0016652494331065762,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 7,
+        "lambda": 0.25,
+        "samples": 8,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0009842203170124806,
+        "formula_variance": 0.0009842203170124814,
+        "mean_estimated_variance": 0.0009842203170124814,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 7,
+        "lambda": 0.5,
+        "samples": 8,
+        "theta": 0.20833333333333331,
+        "design_bias": 5.551115123125783e-17,
+        "enumerated_variance": 0.0005035142638622708,
+        "formula_variance": 0.0005035142638622707,
+        "mean_estimated_variance": 0.0005035142638622706,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 7,
+        "lambda": 0.75,
+        "samples": 8,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.00022313127365594415,
+        "formula_variance": 0.00022313127365594396,
+        "mean_estimated_variance": 0.00022313127365594394,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 7,
+        "lambda": 1.0,
+        "samples": 8,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0001430713463935012,
+        "formula_variance": 0.00014307134639350124,
+        "mean_estimated_variance": 0.00014307134639350124,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 8,
+        "lambda": 0.0,
+        "samples": 1,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0,
+        "formula_variance": 0.0,
+        "mean_estimated_variance": 0.0,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 8,
+        "lambda": 0.25,
+        "samples": 1,
+        "theta": 0.20833333333333331,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0,
+        "formula_variance": 0.0,
+        "mean_estimated_variance": 0.0,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 8,
+        "lambda": 0.5,
+        "samples": 1,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.0,
+        "formula_variance": 0.0,
+        "mean_estimated_variance": 0.0,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 8,
+        "lambda": 0.75,
+        "samples": 1,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.0,
+        "formula_variance": 0.0,
+        "mean_estimated_variance": 0.0,
+        "pass": true
+      },
+      {
+        "N": 8,
+        "n": 8,
+        "lambda": 1.0,
+        "samples": 1,
+        "theta": 0.20833333333333331,
+        "design_bias": 2.7755575615628914e-17,
+        "enumerated_variance": 0.0,
+        "formula_variance": 0.0,
+        "mean_estimated_variance": 0.0,
+        "pass": true
+      }
+    ],
+    "stratified": [
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          2,
+          2,
+          2
+        ],
+        "lambda": 0.0,
+        "samples": 180,
+        "theta": 0.4166666666666667,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.007892875514403291,
+        "formula_variance": 0.007892875514403291,
+        "mean_estimated_variance": 0.007892875514403291,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          2,
+          2,
+          2
+        ],
+        "lambda": 0.5,
+        "samples": 180,
+        "theta": 0.4166666666666667,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.002512110179724135,
+        "formula_variance": 0.002512110179724135,
+        "mean_estimated_variance": 0.002512110179724135,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          2,
+          2,
+          2
+        ],
+        "lambda": 1.0,
+        "samples": 180,
+        "theta": 0.4166666666666667,
+        "design_bias": -1.6653345369377348e-16,
+        "enumerated_variance": 0.002102735393184739,
+        "formula_variance": 0.0021027353931847396,
+        "mean_estimated_variance": 0.0021027353931847396,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          2,
+          3,
+          2
+        ],
+        "lambda": 0.0,
+        "samples": 180,
+        "theta": 0.4166666666666667,
+        "design_bias": -1.1102230246251565e-16,
+        "enumerated_variance": 0.006847993827160494,
+        "formula_variance": 0.006847993827160494,
+        "mean_estimated_variance": 0.006847993827160494,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          2,
+          3,
+          2
+        ],
+        "lambda": 0.5,
+        "samples": 180,
+        "theta": 0.4166666666666667,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0020235518557576754,
+        "formula_variance": 0.002023551855757676,
+        "mean_estimated_variance": 0.002023551855757676,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          2,
+          3,
+          2
+        ],
+        "lambda": 1.0,
+        "samples": 180,
+        "theta": 0.4166666666666667,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0012740795207068327,
+        "formula_variance": 0.0012740795207068331,
+        "mean_estimated_variance": 0.0012740795207068333,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          3,
+          4,
+          2
+        ],
+        "lambda": 0.0,
+        "samples": 60,
+        "theta": 0.4166666666666667,
+        "design_bias": 5.551115123125783e-17,
+        "enumerated_variance": 0.0027675968792866944,
+        "formula_variance": 0.0027675968792866944,
+        "mean_estimated_variance": 0.0027675968792866944,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          3,
+          4,
+          2
+        ],
+        "lambda": 0.5,
+        "samples": 60,
+        "theta": 0.4166666666666667,
+        "design_bias": 5.551115123125783e-17,
+        "enumerated_variance": 0.0009612545329972862,
+        "formula_variance": 0.0009612545329972866,
+        "mean_estimated_variance": 0.0009612545329972868,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          3,
+          4,
+          2
+        ],
+        "lambda": 1.0,
+        "samples": 60,
+        "theta": 0.4166666666666667,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.0005959539133557084,
+        "formula_variance": 0.0005959539133557088,
+        "mean_estimated_variance": 0.0005959539133557086,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          4,
+          5,
+          3
+        ],
+        "lambda": 0.0,
+        "samples": 1,
+        "theta": 0.4166666666666667,
+        "design_bias": -5.551115123125783e-17,
+        "enumerated_variance": 0.0,
+        "formula_variance": 0.0,
+        "mean_estimated_variance": 0.0,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          4,
+          5,
+          3
+        ],
+        "lambda": 0.5,
+        "samples": 1,
+        "theta": 0.4166666666666667,
+        "design_bias": -5.551115123125783e-17,
+        "enumerated_variance": 0.0,
+        "formula_variance": 0.0,
+        "mean_estimated_variance": 0.0,
+        "pass": true
+      },
+      {
+        "N_h": [
+          4,
+          5,
+          3
+        ],
+        "n_h": [
+          4,
+          5,
+          3
+        ],
+        "lambda": 1.0,
+        "samples": 1,
+        "theta": 0.4166666666666667,
+        "design_bias": -5.551115123125783e-17,
+        "enumerated_variance": 0.0,
+        "formula_variance": 0.0,
+        "mean_estimated_variance": 0.0,
+        "pass": true
+      }
+    ],
+    "pair": [
+      {
+        "N": 10,
+        "n": 3,
+        "lambda": 0.0,
+        "samples": 120,
+        "theta": 0.0,
+        "design_bias": 0.0,
+        "enumerated_variance": 0.05185185185185186,
+        "formula_variance": 0.05185185185185184,
+        "mean_estimated_variance": 0.05185185185185185,
+        "independent_subtraction_variance": 0.12444444444444447,
+        "residual_covariance": 0.15555555555555553,
+        "pass": true
+      },
+      {
+        "N": 10,
+        "n": 3,
+        "lambda": 1.0,
+        "samples": 120,
+        "theta": 0.0,
+        "design_bias": 9.251858538542971e-19,
+        "enumerated_variance": 0.006844444444444445,
+        "formula_variance": 0.006844444444444445,
+        "mean_estimated_variance": 0.006844444444444445,
+        "independent_subtraction_variance": 0.015555555555555553,
+        "residual_covariance": 0.018666666666666668,
+        "pass": true
+      },
+      {
+        "N": 10,
+        "n": 5,
+        "lambda": 0.0,
+        "samples": 252,
+        "theta": 0.0,
+        "design_bias": -4.4056469231157e-19,
+        "enumerated_variance": 0.022222222222222227,
+        "formula_variance": 0.02222222222222222,
+        "mean_estimated_variance": 0.022222222222222227,
+        "independent_subtraction_variance": 0.053333333333333344,
+        "residual_covariance": 0.15555555555555553,
+        "pass": true
+      },
+      {
+        "N": 10,
+        "n": 5,
+        "lambda": 1.0,
+        "samples": 252,
+        "theta": 0.0,
+        "design_bias": 1.76225876924628e-18,
+        "enumerated_variance": 0.002933333333333334,
+        "formula_variance": 0.002933333333333334,
+        "mean_estimated_variance": 0.002933333333333334,
+        "independent_subtraction_variance": 0.006666666666666666,
+        "residual_covariance": 0.018666666666666668,
+        "pass": true
+      }
+    ],
+    "weighted": [
+      {
+        "N": 7,
+        "n": 2,
+        "lambda": 0.0,
+        "samples": 21,
+        "theta": 0.45161290322580644,
+        "design_bias": -5.551115123125783e-17,
+        "enumerated_variance": 0.018210197710717996,
+        "formula_variance": 0.018210197710718,
+        "mean_estimated_variance": 0.018210197710717996,
+        "target_eligible_response_average": 0.45161290322580644,
+        "naive_mean_of_eligible_group_means": 0.5111111111111112,
+        "pass": true
+      },
+      {
+        "N": 7,
+        "n": 2,
+        "lambda": 1.0,
+        "samples": 21,
+        "theta": 0.45161290322580644,
+        "design_bias": -5.551115123125783e-17,
+        "enumerated_variance": 0.001917176928345454,
+        "formula_variance": 0.001917176928345453,
+        "mean_estimated_variance": 0.0019171769283454533,
+        "target_eligible_response_average": 0.45161290322580644,
+        "naive_mean_of_eligible_group_means": 0.5111111111111112,
+        "pass": true
+      },
+      {
+        "N": 7,
+        "n": 4,
+        "lambda": 0.0,
+        "samples": 35,
+        "theta": 0.45161290322580644,
+        "design_bias": -5.551115123125783e-17,
+        "enumerated_variance": 0.0054630593132154,
+        "formula_variance": 0.005463059313215401,
+        "mean_estimated_variance": 0.0054630593132154,
+        "target_eligible_response_average": 0.45161290322580644,
+        "naive_mean_of_eligible_group_means": 0.5111111111111112,
+        "pass": true
+      },
+      {
+        "N": 7,
+        "n": 4,
+        "lambda": 1.0,
+        "samples": 35,
+        "theta": 0.45161290322580644,
+        "design_bias": -5.551115123125783e-17,
+        "enumerated_variance": 0.0005751530785036359,
+        "formula_variance": 0.0005751530785036359,
+        "mean_estimated_variance": 0.0005751530785036359,
+        "target_eligible_response_average": 0.45161290322580644,
+        "naive_mean_of_eligible_group_means": 0.5111111111111112,
+        "pass": true
+      }
+    ],
+    "identities": {
+      "weighted_target_equals_global_when_all_eligible": true,
+      "lambda0_equals_sample_mean": true,
+      "constant_score_cancels_any_lambda": true,
+      "perfect_score_lambda1_exact": true,
+      "census_global_exact_point_interval": true,
+      "census_pair_exact": true,
+      "census_stratified_exact": true,
+      "serfling_census_radius_zero": true,
+      "registered_allocations_match_largest_remainder": true
+    },
+    "budget_invariance": {
+      "exact_variance_ratio_lambda1_vs_0": {
+        "16": 0.27721834643673804,
+        "32": 0.27721834643673804,
+        "64": 0.27721834643673804,
+        "128": 0.27721834643673804,
+        "256": 0.27721834643673804
+      },
+      "S_R2_over_S_Y2": 0.27721834643673804,
+      "pass": true
+    }
+  },
+  "exhaustive_pass": true,
+  "monte_carlo": {
+    "R": 2000,
+    "rows": 56,
+    "bias_within_4mcse": 56,
+    "variance_within_4mcse": 56,
+    "mean_vhat_within_4mcse": 56,
+    "pass": true,
+    "t_coverage_min": 0.909,
+    "t_coverage_min_case": {
+      "scenario": "rare_skewed",
+      "design": "SRS",
+      "n": 16,
+      "lambda": 0.0
+    },
+    "serfling_coverage_min": 0.9955,
+    "serfling_pass": true
+  },
+  "invalid_controls": [
+    {
+      "demo": "response_iid_variance",
+      "status": "INVALID negative control (synthetic only)",
+      "valid_method": false,
+      "n_groups": 16,
+      "labels": 96,
+      "R": 2000,
+      "bias": -0.0020694444444444016,
+      "mean_estimated_variance": 0.002085849049707602,
+      "exact_design_variance": 0.013241122934367178,
+      "variance_ratio_estimated_to_exact": 0.15752810845776571,
+      "coverage": 0.6035,
+      "mechanism": "six identical labels per source treated as independent observations; variance about six times too small"
+    },
+    {
+      "demo": "source_level_srs_reference",
+      "status": "valid comparator",
+      "valid_method": true,
+      "n_groups": 16,
+      "labels": 96,
+      "R": 2000,
+      "bias": -0.0020694444444444016,
+      "mean_estimated_variance": 0.013210377314814814,
+      "exact_design_variance": 0.013241122934367178,
+      "variance_ratio_estimated_to_exact": 0.9976780202325163,
+      "coverage": 0.921,
+      "mechanism": "source is the sampling unit; FPC with n-1/N-1 divisors"
+    },
+    {
+      "demo": "convenience_top_risk_sample",
+      "status": "INVALID negative control (synthetic only)",
+      "valid_method": false,
+      "n_groups": 16,
+      "labels": 96,
+      "R": 1,
+      "bias": 0.4255555555555556,
+      "mean_estimated_variance": NaN,
+      "exact_design_variance": NaN,
+      "variance_ratio_estimated_to_exact": NaN,
+      "coverage": NaN,
+      "mechanism": "deterministic review of highest-scored sources with an unweighted mean; unsampled sources have zero inclusion probability"
+    },
+    {
+      "demo": "response_iid_variance",
+      "status": "INVALID negative control (synthetic only)",
+      "valid_method": false,
+      "n_groups": 64,
+      "labels": 384,
+      "R": 2000,
+      "bias": 0.00104774305555555,
+      "mean_estimated_variance": 0.0004850122006568212,
+      "exact_design_variance": 0.002944166735406527,
+      "variance_ratio_estimated_to_exact": 0.1647366621000326,
+      "coverage": 0.5345,
+      "mechanism": "six identical labels per source treated as independent observations; variance about six times too small"
+    },
+    {
+      "demo": "source_level_srs_reference",
+      "status": "valid comparator",
+      "valid_method": true,
+      "n_groups": 64,
+      "labels": 384,
+      "R": 2000,
+      "bias": 0.00104774305555555,
+      "mean_estimated_variance": 0.002948566235739087,
+      "exact_design_variance": 0.002944166735406527,
+      "variance_ratio_estimated_to_exact": 1.0014943108621028,
+      "coverage": 0.9525,
+      "mechanism": "source is the sampling unit; FPC with n-1/N-1 divisors"
+    },
+    {
+      "demo": "convenience_top_risk_sample",
+      "status": "INVALID negative control (synthetic only)",
+      "valid_method": false,
+      "n_groups": 64,
+      "labels": 384,
+      "R": 1,
+      "bias": 0.3005555555555556,
+      "mean_estimated_variance": NaN,
+      "exact_design_variance": NaN,
+      "variance_ratio_estimated_to_exact": NaN,
+      "coverage": NaN,
+      "mechanism": "deterministic review of highest-scored sources with an unweighted mean; unsampled sources have zero inclusion probability"
+    }
+  ],
+  "status": "PASS",
+  "environment": {
+    "python": "3.12.15",
+    "implementation": "CPython",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "Apple M1 Pro",
+    "physical_memory_bytes": 34359738368,
+    "logical_cpus": 10,
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "pandas": "3.0.6",
+      "pyarrow": "26.0.0",
+      "scikit-learn": "1.9.1",
+      "duckdb": "1.5.6",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "joblib": "1.6.0",
+      "pytest": "9.1.1"
+    },
+    "blas": "Apple Accelerate (numpy build config)"
+  },
+  "runtime_seconds": 11.9
+}

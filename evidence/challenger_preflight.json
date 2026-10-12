@@ -1,0 +1,126 @@
+{
+  "stage": "A6 preflight",
+  "run_utc": "2026-10-12T19:15:26+00:00",
+  "pins": {
+    "hhem_repo": "vectara/hallucination_evaluation_model",
+    "hhem_revision": "de9a5e6ba9ba49531a022dba17e35ffeb2a6fad8",
+    "hhem_weights_sha256": "634de18a38cf1e991c1acd0f7a9e0d30f7ea187fba42bb4798f862d3edd31e72",
+    "hhem_modeling_code_sha256": "f1fcfd46e85eef7b941efdcc854ad33e914d328126e28206ca965154e64da262",
+    "hhem_config_code_sha256": "ec57fe344e3104d0d4a99b13d893529aac1e2bd69e83c2814235baf37cdcacc7",
+    "foundation_repo": "google/flan-t5-base",
+    "foundation_revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+    "foundation_config_sha256": "7c1853dbfa0e4aac093eb109a358b6ab25fe86b7c15185a91322f0ed26f0f940",
+    "tokenizer_json_sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a",
+    "license": "Apache-2.0 (HHEM card and flan-t5-base card at the pinned revisions)"
+  },
+  "pin_verification": {
+    "hhem_weights_sha256": "634de18a38cf1e991c1acd0f7a9e0d30f7ea187fba42bb4798f862d3edd31e72",
+    "hhem_modeling_code_sha256": "f1fcfd46e85eef7b941efdcc854ad33e914d328126e28206ca965154e64da262",
+    "hhem_config_code_sha256": "ec57fe344e3104d0d4a99b13d893529aac1e2bd69e83c2814235baf37cdcacc7",
+    "foundation_config_sha256": "7c1853dbfa0e4aac093eb109a358b6ab25fe86b7c15185a91322f0ed26f0f940",
+    "tokenizer_json_sha256": "fe2ebbbbde2985be723e0ce18217853e4020c5e9d35bd07be2c27ab9d3ead57a"
+  },
+  "environment": {
+    "python": "3.12.15",
+    "torch": "2.11.0",
+    "transformers": "5.19.0",
+    "threads": 8,
+    "device": "cpu",
+    "dtype": "float32",
+    "batch_size": 1
+  },
+  "implementation": "local reimplementation of inspected custom code; trust_remote_code not used",
+  "missing_keys_not_loaded": [
+    "transformer.encoder.embed_tokens.weight"
+  ],
+  "missing_keys_note": "encoder.embed_tokens is tied to (the same tensor as) the loaded transformer.shared.weight; verified at load",
+  "cold_start_seconds": 5.24,
+  "synthetic_direction_checks": [
+    {
+      "premise": "The capital of France is Berlin.",
+      "hypothesis": "The capital of France is Paris.",
+      "expected": "unsupported",
+      "support": 0.01106149423867464
+    },
+    {
+      "premise": "I am in California",
+      "hypothesis": "I am in United States.",
+      "expected": "supported",
+      "support": 0.6473626494407654
+    },
+    {
+      "premise": "I am in United States",
+      "hypothesis": "I am in California.",
+      "expected": "unsupported",
+      "support": 0.12901756167411804
+    },
+    {
+      "premise": "The museum opened in 1998 and has three floors.",
+      "hypothesis": "The museum opened in 1998.",
+      "expected": "supported",
+      "support": 0.8133062124252319
+    },
+    {
+      "premise": "The museum opened in 1998 and has three floors.",
+      "hypothesis": "The museum opened in 2004.",
+      "expected": "unsupported",
+      "support": 0.006487052422016859
+    }
+  ],
+  "synthetic_direction_ok": true,
+  "n_preflight": 50,
+  "task_allocation": {
+    "Data2txt": 17,
+    "QA": 17,
+    "Summary": 16
+  },
+  "generator_allocation": {
+    "gpt-4-0613": 11,
+    "mistral-7B-instruct": 11,
+    "llama-2-13b-chat": 11,
+    "llama-2-70b-chat": 6,
+    "gpt-3.5-turbo-0613": 6,
+    "llama-2-7b-chat": 5
+  },
+  "warm_seconds": {
+    "mean": 0.29477812251920116,
+    "p50": 0.18480506249761675,
+    "p90": 0.6396405422026874,
+    "max": 1.165456249989802
+  },
+  "tokens_used": {
+    "mean": 1045.96,
+    "max": 2674
+  },
+  "preflight_truncated": 0,
+  "support_bounds": [
+    0.030775036662817,
+    0.9916597008705139
+  ],
+  "repeatability_max_abs_diff": 0.0,
+  "all_corpus_token_counts": {
+    "n": 17790,
+    "mean": 859.3808881394042,
+    "p90": 1353.0,
+    "max_after_cap": 2880,
+    "at_cap_count": 0,
+    "tokenization_seconds": 19.0
+  },
+  "timing_model": {
+    "coef_intercept_linear_quadratic": [
+      0.04940756563949908,
+      7.198850859942282e-05,
+      1.1673940583798965e-07
+    ],
+    "p90_residual_ratio_multiplier": 1.0543843830265895
+  },
+  "projected_all_17790_hours": 1.126,
+  "baseline_rss_gib": 0.089,
+  "peak_rss_gib": 3.227,
+  "additional_rss_gib": 3.139,
+  "limits": {
+    "additional_rss_gib": 8,
+    "projected_hours": 6
+  },
+  "gate_pass": true
+}

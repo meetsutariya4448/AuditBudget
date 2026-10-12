@@ -1,0 +1,34 @@
+{
+  "purpose": "pre-lock software dry run on tune partition (development labels); not evidence about test",
+  "R": 200,
+  "N": 504,
+  "methods": 31,
+  "records": 74074,
+  "checks": {
+    "every_method_design_budget_present": true,
+    "census_rows_exact": true,
+    "constant_score_equals_human_only": true,
+    "labels_revealed_equals_6n": true,
+    "primary_rows": true
+  },
+  "seconds": 6.1,
+  "replay_seconds": 5.1,
+  "primary_preview_not_evidence": [
+    {
+      "groups": 64,
+      "mean_d": 0.0007007865183981054,
+      "lo_975": 0.00047893688751842064,
+      "exact_design_mse_difference": 0.0005606474995893305,
+      "simulation_minus_exact_in_mcse": 1.4266531098606945,
+      "coverage_shrinkage": 0.955
+    },
+    {
+      "groups": 128,
+      "mean_d": 0.00022283538545917207,
+      "lo_975": 0.00014163700578150506,
+      "exact_design_mse_difference": 0.00023954938618816847,
+      "simulation_minus_exact_in_mcse": -0.46489093651495617,
+      "coverage_shrinkage": 0.96
+    }
+  ]
+}
