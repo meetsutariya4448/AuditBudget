@@ -1,0 +1,64 @@
+{
+  "stage": "A7 classifier evaluation",
+  "run_utc": "2026-10-12T20:04:32+00:00",
+  "git_head": "5f63cdbfa4f0b7c8a19dc1ce8a85f1b06a24d477",
+  "lock_manifest_sha256": "b3a43e2dabdc1ab485d9c2915bfb0d47383f3ec3adc8f218550fc449f35a95f1",
+  "lock_created_utc": "2026-10-12T19:35:36+00:00",
+  "frozen_artifact_hashes": {
+    "selected_base": "6b485e13e10b57fd4b8ff8b9d496f0afb3d221da1f11b028a196e1c0763f66f9",
+    "calibration_sigmoid": "c22553cd19824196a5075f58c2d59001741854613194e8d81b7a8650b5935fff",
+    "ablation_base": "a405cb62a22d7e7a731efe1cdd5f83d74b8da702755b512b10aeb16e6092c341",
+    "ablation_calibration": "bff30b5d4bec25061ff17ad3e82ba375fce86dfa9c5d01c0ab2351644d0c5c53",
+    "cell_prior": "e84fdc1e651a8b46874c05d29c1a73142a71815e96e367743908030cd316d0d0",
+    "overall_prior": "2de70140cf376e38d6bcf488436854c6729ddc2989fdc2e60cdf5891daf96186",
+    "calibration_isotonic": "def5a47bd569bbc1bc5fb0028db56870faa6930841519ac86a87b7c67b3c8981"
+  },
+  "test_predictions_sha256": "7e71a187fb47205ef29568131bce0b37b42c6480a210b6f4af1279b914eb00a7",
+  "hhem_test_scores_sha256": "f2ef6f129337e8be641c51af4412837f0cb30141d62ff7c1ba354fb7162690e7",
+  "variants": [
+    "p_sigmoid",
+    "p_raw",
+    "p_isotonic",
+    "p_ablation",
+    "p_cell_prior",
+    "p_overall_prior",
+    "p_hhem"
+  ],
+  "bootstrap": "2,000 whole-source draws per slice, identical draws across variants (paired)",
+  "scoring_seconds": 1.5,
+  "scoring_peak_extra_rss_mib": 83.3,
+  "runtime_seconds": 63.3,
+  "duplicate_policy_test_diagnostic": {
+    "test_sources_with_purged_development_neighbour": 0,
+    "metrics": "NA (no test source has a near-duplicate or exact-duplicate development neighbour under P90)",
+    "partitions_identical_under_P95_and_EXACT": {
+      "partitions_identical_to_P90": {
+        "P95": true,
+        "EXACT": true
+      },
+      "consequence": "no sensitivity refit required when identical (protocol D11)"
+    }
+  },
+  "environment": {
+    "python": "3.12.15",
+    "implementation": "CPython",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "Apple M1 Pro",
+    "physical_memory_bytes": 34359738368,
+    "logical_cpus": 10,
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "pandas": "3.0.6",
+      "pyarrow": "26.0.0",
+      "scikit-learn": "1.9.1",
+      "duckdb": "1.5.6",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "joblib": "1.6.0",
+      "pytest": "9.1.1"
+    },
+    "blas": "Apple Accelerate (numpy build config)"
+  }
+}

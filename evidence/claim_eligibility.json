@@ -1,0 +1,41 @@
+{
+  "primary_comparisons": [
+    {
+      "groups": 64,
+      "mean_d": 0.0006063852202068729,
+      "lo_975": 0.0005407964932796813,
+      "hi_975": 0.0006719739471340645,
+      "coverage_shrinkage": 0.938,
+      "coverage_shrinkage_wilson_lo": 0.9265682210429607,
+      "coverage_rule_pass_shrinkage": false,
+      "claim_eligible": false,
+      "claim_text": "No precision-improvement claim at this budget (coverage rule fails)"
+    },
+    {
+      "groups": 128,
+      "mean_d": 0.00028174764024184966,
+      "lo_975": 0.0002542465093571852,
+      "hi_975": 0.00030924877112651413,
+      "coverage_shrinkage": 0.9485,
+      "coverage_shrinkage_wilson_lo": 0.9379251286390549,
+      "coverage_rule_pass_shrinkage": true,
+      "claim_eligible": true,
+      "claim_text": "Useful benchmark precision improvement at this budget (lower 97.5% bound > 0 and coverage rule passes)"
+    }
+  ],
+  "any_precision_claim": true,
+  "rule": {
+    "coverage_adequacy": "empirical coverage >= 0.93 AND Wilson 95% lower bound >= 0.93 for the fixed-shrinkage SRS interval at that budget (human-only coverage always reported alongside)",
+    "undercoverage_evidence": "if Wilson upper bound < 0.95 explicitly report evidence of undercoverage",
+    "precision_improvement_claim": "only if the 97.5% comparison lower bound > 0 AND the coverage adequacy rule passes at that budget AND no leakage/arithmetic failure; lambda_global=0 means identical estimators and no claim",
+    "practical_target": "RMSE <= 0.03 AND coverage adequacy rule; report first passing budget on the evaluated grid per method/design; no interpolation",
+    "census": "arithmetic endpoint only, not an efficiency or coverage result",
+    "prohibited": [
+      "actual annotation savings",
+      "new human judgments",
+      "universal factuality",
+      "current-model superiority",
+      "production impact"
+    ]
+  }
+}

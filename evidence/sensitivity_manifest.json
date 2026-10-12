@@ -1,0 +1,53 @@
+{
+  "registered_sensitivities": {
+    "mandatory": [
+      "constant score F=c (fit-set overall prior) with lambda=1",
+      "inverted score 1-F with lambda=1",
+      "non-implicit labels with fixed scores",
+      "task-stratified versus SRS",
+      "small-budget flags",
+      "paired covariance decomposition",
+      "synthetic invalid estimators (response-iid variance; convenience top-risk sample)"
+    ],
+    "polished": [
+      "good-only weighted target",
+      "generator-ID ablation of selected family",
+      "raw versus sigmoid and support-gated isotonic calibration",
+      "duplicate-policy sensitivity",
+      "development task-shift residual diagnostic",
+      "conservative Serfling interval"
+    ],
+    "multiplicity": "all sensitivities secondary/exploratory; only the two primary comparisons form the 97.5% family"
+  },
+  "executed_methods": [
+    "constant_score_lambda1",
+    "inverted_score_lambda1",
+    "nonimplicit_human_only",
+    "nonimplicit_basic_assisted",
+    "nonimplicit_fixed_shrinkage",
+    "weighted_good_human_only",
+    "weighted_good_fixed_shrinkage",
+    "raw_score_selected_lambda",
+    "ablation_no_generator_selected_lambda",
+    "pair_ablation_no_generator_selected_lambda",
+    "pair_raw_score_selected_lambda",
+    "isotonic_selected_lambda",
+    "pair_isotonic_selected_lambda",
+    "hhem_challenger_selected_lambda",
+    "hhem_challenger_lambda1",
+    "pair_hhem_challenger_selected_lambda"
+  ],
+  "duplicate_policy": {
+    "test_sources_with_purged_development_neighbour": 0,
+    "metrics": "NA (no test source has a near-duplicate or exact-duplicate development neighbour under P90)",
+    "partitions_identical_under_P95_and_EXACT": {
+      "partitions_identical_to_P90": {
+        "P95": true,
+        "EXACT": true
+      },
+      "consequence": "no sensitivity refit required when identical (protocol D11)"
+    }
+  },
+  "multiplicity": "all sensitivities secondary/exploratory; only the two primary comparisons form the 97.5% family",
+  "primary_outputs_untouched": "sensitivities are computed on the same samples and written to separate tables"
+}

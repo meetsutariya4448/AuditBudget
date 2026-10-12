@@ -80,9 +80,12 @@ Sigmoid calibration did not improve tune log loss relative to the raw scores; th
 
 Generator-ID ablation (same hyperparameters, no generator features): tune log loss 0.4651; λ_global 1.0, λ_pair 0.75.
 
-## Official-test evaluation
+## Official-test evaluation (after the committed lock)
 
-Not yet run: requires the committed lock manifest (A7).
+| Model | Log loss [95% source bootstrap] | Brier | AP | Prevalence | ECE | Cal. slope |
+|---|---|---:|---:|---:|---:|---:|
+
+Task and generator slices: `reports/tables/test_classifier_metrics.csv`.
 
 ## Limitations
 

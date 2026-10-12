@@ -1,0 +1,382 @@
+{
+  "stage": "A7-A8 replay",
+  "run_utc": "2026-10-12T20:05:41+00:00",
+  "git_head": "5f63cdbfa4f0b7c8a19dc1ce8a85f1b06a24d477",
+  "lock_manifest_sha256": "b3a43e2dabdc1ab485d9c2915bfb0d47383f3ec3adc8f218550fc449f35a95f1",
+  "lock_created_utc": "2026-10-12T19:35:36+00:00",
+  "test_predictions_sha256": "7e71a187fb47205ef29568131bce0b37b42c6480a210b6f4af1279b914eb00a7",
+  "R": 2000,
+  "budgets": [
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "census_runs_per_design": 1,
+  "rng": "PCG64 / SeedSequence(entropy=20261012, spawn_key=(design_code, budget, repetition)); design codes SRS=1, STRAT=2",
+  "numpy_version": "2.5.4",
+  "methods": [
+    {
+      "name": "human_only",
+      "target": "global",
+      "score": "sigmoid",
+      "lam": 0.0,
+      "label": "primary",
+      "family": "primary",
+      "serfling": true
+    },
+    {
+      "name": "basic_assisted",
+      "target": "global",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "primary",
+      "serfling": true
+    },
+    {
+      "name": "fixed_shrinkage",
+      "target": "global",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "primary",
+      "serfling": true
+    },
+    {
+      "name": "pair_human_only",
+      "target": "pair",
+      "score": "sigmoid",
+      "lam": 0.0,
+      "label": "primary",
+      "family": "pair",
+      "serfling": true
+    },
+    {
+      "name": "pair_basic_assisted",
+      "target": "pair",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "pair",
+      "serfling": true
+    },
+    {
+      "name": "pair_fixed_shrinkage",
+      "target": "pair",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "pair",
+      "serfling": true
+    },
+    {
+      "name": "constant_score_lambda1",
+      "target": "global",
+      "score": "constant",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "inverted_score_lambda1",
+      "target": "global",
+      "score": "inverted",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "nonimplicit_human_only",
+      "target": "global",
+      "score": "sigmoid",
+      "lam": 0.0,
+      "label": "nonimplicit",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "nonimplicit_basic_assisted",
+      "target": "global",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "nonimplicit",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "nonimplicit_fixed_shrinkage",
+      "target": "global",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "nonimplicit",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "weighted_good_human_only",
+      "target": "weighted_good",
+      "score": "sigmoid",
+      "lam": 0.0,
+      "label": "primary",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "weighted_good_fixed_shrinkage",
+      "target": "weighted_good",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "raw_score_selected_lambda",
+      "target": "global",
+      "score": "raw",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "ablation_no_generator_selected_lambda",
+      "target": "global",
+      "score": "ablation",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "pair_ablation_no_generator_selected_lambda",
+      "target": "pair",
+      "score": "ablation",
+      "lam": 0.75,
+      "label": "primary",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "pair_raw_score_selected_lambda",
+      "target": "pair",
+      "score": "raw",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "isotonic_selected_lambda",
+      "target": "global",
+      "score": "isotonic",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "pair_isotonic_selected_lambda",
+      "target": "pair",
+      "score": "isotonic",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "sensitivity",
+      "serfling": false
+    },
+    {
+      "name": "hhem_challenger_selected_lambda",
+      "target": "global",
+      "score": "hhem",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "challenger",
+      "serfling": false
+    },
+    {
+      "name": "hhem_challenger_lambda1",
+      "target": "global",
+      "score": "hhem",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "challenger",
+      "serfling": false
+    },
+    {
+      "name": "pair_hhem_challenger_selected_lambda",
+      "target": "pair",
+      "score": "hhem",
+      "lam": 0.5,
+      "label": "primary",
+      "family": "challenger",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:0:human_only",
+      "target": "gen:0",
+      "score": "sigmoid",
+      "lam": 0.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:0:fixed_shrinkage",
+      "target": "gen:0",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:1:human_only",
+      "target": "gen:1",
+      "score": "sigmoid",
+      "lam": 0.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:1:fixed_shrinkage",
+      "target": "gen:1",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:2:human_only",
+      "target": "gen:2",
+      "score": "sigmoid",
+      "lam": 0.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:2:fixed_shrinkage",
+      "target": "gen:2",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:3:human_only",
+      "target": "gen:3",
+      "score": "sigmoid",
+      "lam": 0.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:3:fixed_shrinkage",
+      "target": "gen:3",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:4:human_only",
+      "target": "gen:4",
+      "score": "sigmoid",
+      "lam": 0.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:4:fixed_shrinkage",
+      "target": "gen:4",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:5:human_only",
+      "target": "gen:5",
+      "score": "sigmoid",
+      "lam": 0.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    },
+    {
+      "name": "generator_slice:5:fixed_shrinkage",
+      "target": "gen:5",
+      "score": "sigmoid",
+      "lam": 1.0,
+      "label": "primary",
+      "family": "slice",
+      "serfling": false
+    }
+  ],
+  "records": 800080,
+  "records_sha256": "c25ca5548364f6eba73c48bb681e1202b99958055396f8b913d0fa45a5ea7c74",
+  "sample_id_sha256": {
+    "SRS_16": "d742ec84916edad6e6c2d6d0640d6423161505b2aad8ced66b017fabcbf01777",
+    "SRS_32": "2356c76ba8f0b01c80c482e3b80c1768e23ebbdf54853062672f7059839834a8",
+    "SRS_64": "78a49463d1332ca50c219aa1b71b55fc0ed0033d499536d484982ecb6359f0f7",
+    "SRS_128": "2aa58a54421a14dd5769ffb5eb5fc05e52372a61e25a96d78f3aa42996f4197c",
+    "SRS_256": "22effc7222713bf641b7629a26a1dd3c4f8cdb8824cd0c0e704c555ff9300b7b",
+    "STRAT_16": "b1b4bfb1079a9316f370905dabb86f0f3fcc7a5f3e2fa9a68c18ee83187e2e68",
+    "STRAT_32": "5a3908bb56bcdd86594e9b2492f4c7bacbd976af66e0adbae5afcb2ee0c6ed35",
+    "STRAT_64": "188ef4b685d80324ddc91a0f4a6a61873e8175fc20e80338f3cf6ca2fa9a3ab6",
+    "STRAT_128": "85c8b7b49c0e7e904d1e6e70e9370bac5ae7fdea4863e052710627b9559ee984",
+    "STRAT_256": "79ccc7c4b90f38456ffd4c35b3b26b18e09bf0add218634de42f727b6a288c89",
+    "SRS_450": "79f51ee9259865f299544c43375aa19bffd9b13b7d8ee96655d964509a68c461",
+    "STRAT_450": "79f51ee9259865f299544c43375aa19bffd9b13b7d8ee96655d964509a68c461"
+  },
+  "labels_revealed_total": 11909400,
+  "reveal_calls": 20002,
+  "seconds": 46.4,
+  "design_codes": {
+    "SRS": 1,
+    "STRAT": 2
+  },
+  "N_h": [
+    150,
+    150,
+    150
+  ],
+  "replay_wall_seconds": 46.6,
+  "replay_peak_extra_rss_mib": 975.9,
+  "analysis_wall_seconds": 13.0,
+  "total_seconds": 63.0,
+  "challenger_included": true,
+  "environment": {
+    "python": "3.12.15",
+    "implementation": "CPython",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "Apple M1 Pro",
+    "physical_memory_bytes": 34359738368,
+    "logical_cpus": 10,
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "pandas": "3.0.6",
+      "pyarrow": "26.0.0",
+      "scikit-learn": "1.9.1",
+      "duckdb": "1.5.6",
+      "matplotlib": "3.11.2",
+      "psutil": "7.2.2",
+      "joblib": "1.6.0",
+      "pytest": "9.1.1"
+    },
+    "blas": "Apple Accelerate (numpy build config)"
+  }
+}
