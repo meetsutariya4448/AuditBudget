@@ -143,7 +143,9 @@ def main() -> int:
     cmp["tables"] = tcmp
     la = json.loads((ROOT / "evidence/claim_ledger.json").read_text())["claims"]
     lb = json.loads((WORK / "evidence/claim_ledger.json").read_text())["claims"]
-    cmp["claim_ledger_displays_identical"] = all(la[k]["display"] == lb[k]["display"] for k in la)
+    from_runtime = {"dev_runtime", "replay_seconds"}
+    cmp["claim_ledger_displays_identical"] = all(la[k]["display"] == lb[k]["display"] for k in la if k not in from_runtime)
+    cmp["runtime_claims_this_run_vs_original"] = {k: [la[k]["display"], lb[k]["display"]] for k in from_runtime}
     ok = (cmp["input_hashes_exact"] and cmp["split_membership_exact"] and cmp["selection_and_lambdas_exact"] and cmp["sample_id_hashes_exact"]
           and cmp["test_probabilities_within_tolerance"] and cmp["claim_ledger_displays_identical"] and "DIFFERENT" not in tcmp.values())
     out = {"stage": "A10 clean reproduction", "run_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "source_commit": head,

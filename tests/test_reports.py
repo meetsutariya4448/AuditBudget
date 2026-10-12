@@ -5,7 +5,7 @@ import re
 import pandas as pd
 import pytest
 
-from auditbudget.claims import REGISTRY, resolve
+from auditbudget.claims import REGISTRY, RUNTIME_CLAIMS, resolve
 from auditbudget.utils import EVIDENCE, REPORTS, ROOT, TABLES
 
 HAVE_RESULTS = (TABLES / "primary_comparisons.csv").exists() and (EVIDENCE / "claim_ledger.json").exists()
@@ -17,6 +17,8 @@ def test_ledger_values_recompute_from_tables():
     ledger = json.loads((EVIDENCE / "claim_ledger.json").read_text())["claims"]
     assert set(ledger) == set(REGISTRY)
     for k, entry in ledger.items():
+        if k in RUNTIME_CLAIMS:
+            continue
         now = resolve(k)
         # the claimed value must recompute from its table row; table bytes may differ only in runtime/RSS columns after a rerun
         assert now["display"] == entry["display"], k

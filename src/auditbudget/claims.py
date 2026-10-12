@@ -7,6 +7,9 @@ import pandas as pd
 
 from .utils import ROOT, sha256_file
 
+# measured runtimes vary between runs; they are reported for the run that produced them and excluded from cross-run equality
+RUNTIME_CLAIMS = {"dev_runtime", "replay_seconds"}
+
 # id: (path, row filter, column, format)
 REGISTRY = {
     "test_sources": ("reports/tables/split_counts.csv", {"partition": "test"}, "total_sources", "int"),
