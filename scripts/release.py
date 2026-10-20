@@ -25,6 +25,11 @@ PATTERNS = {"local path": re.compile("/" + "Users/|/" + "private/(var|tmp)|/" + 
             "secret assignment": re.compile(r"(?i)(secret|password|api_key|token)\s*[:=]\s*['\"][^'\"]{8,}")}
 ROW_COLUMNS = {"response_id", "source_id", "response_text", "context_text", "question_text", "text", "span_text", "meta"}
 EMAIL_OK = {"noreply@anthropic.com"}
+# The owner explicitly authorized this public repository destination. Exempt
+# only its canonical URL from the username check, never local paths or secrets.
+AUTHORIZED_GITHUB_URL = re.compile(
+    r"https://github\.com/" + "meet" + r"sutariya4448/AuditBudget\b"
+)
 
 
 def tracked() -> list[Path]:
@@ -52,7 +57,8 @@ def audit() -> dict:
             continue
         txt = p.read_text(errors="ignore")
         for name, pat in PATTERNS.items():
-            if pat.search(txt):
+            checked = AUTHORIZED_GITHUB_URL.sub("[authorized repository]", txt) if name == "user name" else txt
+            if pat.search(checked):
                 hits.append(f"{p.relative_to(ROOT)}: {name}")
         for e in set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", txt)) - EMAIL_OK:
             hits.append(f"{p.relative_to(ROOT)}: email {e}")

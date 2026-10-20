@@ -1,5 +1,7 @@
 # AuditBudget
 
+Source repository: [AuditBudget](https://github.com/meetsutariya4448/AuditBudget). See [GitHub publication scope](docs/github_publication.md) for included assets and reproduction boundaries.
+
 **Human-Anchored AI Evaluation Under Limited Review Budgets** — a reproducible finite-population statistics study.
 
 > Benchmark replay using previously released reference annotations; no live human review or production monitoring.

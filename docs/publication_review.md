@@ -9,3 +9,7 @@
 | Aggregate tables, figures, reports, notebooks | Tracked; privacy audit PASS | Review wording before publishing |
 | Public destination / GitHub remote | None created | User decision |
 | Resume | Candidate bullets only (docs/resume_bullet_candidates.md) | User decision |
+
+## Publication update — 2026-10-20
+
+The owner authorized the AuditBudget GitHub repository. LICENSE now supplies the MIT code notice already declared in pyproject.toml. Raw passages and learned/row-level artifacts remain excluded. See github_publication.md for the current publication scope; the preceding table is the original local-handoff state.

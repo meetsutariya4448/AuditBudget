@@ -21,3 +21,13 @@ hf_cache/
 dist/
 build/
 scratch/
+
+# GitHub publication: local credentials and machine state
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+.databrickscfg
+*.pem
+*.key
