@@ -28,30 +28,42 @@ Decision memo: [`decision_memo.md`](decision_memo.md) · Technical report: [`rep
 Failure analysis: [`reports/failure_analysis.md`](reports/failure_analysis.md) · Limitations: [`reports/limitations.md`](reports/limitations.md) ·
 Claim ledger: [`evidence/claim_ledger.json`](evidence/claim_ledger.json) · Deliverables and gate status: [`DELIVERABLES.md`](DELIVERABLES.md).
 
-## Reproduce
+## Verify a public checkout
 
-Requirements: macOS/Linux, Python 3.12, [uv](https://docs.astral.sh/uv/). CPU only; no paid services.
+Requirements: macOS/Linux, Python 3.12, [uv](https://docs.astral.sh/uv/). CPU only.
 
 ```bash
-uv sync --frozen                                  # pinned environment from uv.lock
-.venv/bin/python scripts/acquire.py               # download/verify the two SHA-256-pinned RAGTruth files
-.venv/bin/python scripts/validate.py              # A1: schema, grain, labels, SQL reconciliation, content audit
-.venv/bin/python scripts/split.py                 # A2: content-aware partitions and feature view
-.venv/bin/python scripts/develop.py               # A3-A4: 12-configuration grid, calibration, lambda selection
-.venv/bin/python scripts/validate_estimators.py   # A5: exhaustive + Monte Carlo estimator validation (synthetic)
-.venv/bin/python scripts/dry_run_replay.py        # pre-lock software dry run (development labels only)
-# optional A6 challenger (separate env): uv venv .venv-hhem && uv pip install -r requirements/hhem.lock.txt, then
-#   scripts/hhem_challenger.py preflight | score tune,calibration ; scripts/challenger_develop.py
-.venv/bin/python scripts/freeze.py && git add -A && git commit -m lock   # lock BEFORE any test label is read
-.venv/bin/python scripts/evaluate.py              # A7: frozen classifier evaluation (requires the committed lock)
-.venv/bin/python scripts/replay_test.py           # A7-A8: 2,000-repetition replay and registered tables
-.venv/bin/python scripts/make_figures.py && .venv/bin/python scripts/write_reports.py
-.venv/bin/python scripts/build_notebooks.py && .venv/bin/python scripts/run_notebooks.py
-.venv/bin/python -m pytest
-.venv/bin/python scripts/reproduce.py             # fresh-copy, fresh-environment rebuild and comparison
+uv sync --frozen
+.venv/bin/python -m pytest -ra
 ```
 
-Raw passages, row-level references, fitted vocabularies and row-level predictions are Git-ignored and never published.
+This checks the synthetic examples and published report tables. Pytest lists the
+cases that require local data as skips. The checks do not download benchmark
+inputs or rerun the study's model selection and replay.
+
+## Reproduce the full study
+
+Use a separate checkout for a rebuild. The pipeline regenerates manifests,
+models, and reports, and official-test evaluation requires a committed lock
+for that run. The published [analysis plan](docs/analysis_plan.md) and
+[label access policy](docs/label_access_policy.md) describe that boundary.
+
+Start with `uv sync --frozen` and `scripts/acquire.py` to fetch the pinned RAGTruth
+inputs. The study ran `validate.py`, `split.py`, `develop.py`, `validate_estimators.py`,
+and `dry_run_replay.py` before freezing the evaluation. See the
+[challenger gate](docs/challenger_gate.md) for the separate HHEM environment.
+Run `scripts/freeze.py` and review the rebuilt lock and its tracked inputs before
+committing them in the rebuild checkout. Then `scripts/evaluate.py` and
+`scripts/replay_test.py` can use the official test labels. Rebuild the reports with
+`scripts/make_figures.py` and `scripts/write_reports.py`, and the notebooks with
+`scripts/build_notebooks.py` and `scripts/run_notebooks.py`.
+
+The [full reproduction script](scripts/reproduce.py) compares a rebuild with
+an already completed local run. It expects the pinned raw inputs, local HHEM
+scores and model cache, and original outputs for comparison. If you pass a
+destination, choose a fresh directory because the script replaces it if it
+already exists. See the [publication scope](docs/github_publication.md) for
+what is available from GitHub.
 
 ## Layout
 
@@ -64,4 +76,4 @@ data, labels, content, splits, features, models, calibration, sampling, review g
 
 RAGTruth: Niu et al., *RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models*,
 ACL 2024; MIT licence, Copyright (c) 2023 Particle Media. Source passages are third-party content and are not redistributed.
-A licence for this project's own code has not been chosen yet (publication is a separate decision).
+The project code is covered by the repository's [MIT licence](LICENSE).
